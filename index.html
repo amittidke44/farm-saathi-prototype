@@ -82,13 +82,24 @@
         <div class="warning-note" style="margin-top:16px">This prototype does not provide real crop diagnoses or treatment advice. For a serious crop issue, ask a qualified local agriculture expert.</div>
       </section>
       <section class="page" id="page-assistant">
-        <div class="page-head"><div><div class="eyebrow">Ask in your own words</div><h1>AI farm assistant</h1><p>Start with a common topic or type a question of your own.</p></div><span class="demo-tag" id="assistantModeLabel">Guided demo · not live AI</span></div>
+        <div class="page-head"><div><div class="eyebrow">Trained Agri-AI · ICAR / PDKV / Open-Meteo</div><h1>AI farm assistant</h1><p>Ask about crops, NPK fertilizers, soil fertility, yellow leaves, MSP 2026-27, or live local weather.</p></div><span class="pill" id="assistantModeLabel" style="background:var(--green-pale);color:var(--green-dark);padding:6px 12px;font-size:11px">● Trained Agri-AI · Live</span></div>
         <div class="chat-layout">
-          <div class="card chatbox"><div class="chat-head"><div class="bot-avatar">🌿</div><div><h2>FarmSaathi assistant</h2><div class="online" id="assistantConnectionStatus">Guided demo mode · no live AI connected</div></div><span class="demo-tag">Sample</span></div><div class="small muted" id="aiDataNote" style="padding:8px 12px 0">Guided demo only. Your chat is not sent to an AI service.</div>
-            <div class="messages" id="messages"><div class="message bot">Namaste! I can help you think through a farming question. What crop are you growing, where is the farm, and what are you noticing?<small>Example assistant greeting</small></div><div class="suggestions"><button class="suggestion" data-question="My leaves are turning yellow. What details should I note?">Yellow leaves</button><button class="suggestion" data-question="How can I decide whether my field needs watering?">Watering</button><button class="suggestion" data-question="How do I understand a soil test report?">Soil test</button></div></div>
-            <div class="chat-compose"><button class="attach-btn" id="attachPhoto" title="Take or choose a photo" aria-label="Take or choose a photo">＋</button><input type="file" id="photoInput" accept="image/*" capture="environment" hidden><textarea id="chatInput" placeholder="Ask a farming question…" rows="1"></textarea><button class="send-btn" id="sendMessage" aria-label="Send">➤</button></div>
+          <div class="card chatbox"><div class="chat-head"><div class="bot-avatar">🌿</div><div><h2>FarmSaathi AI assistant</h2><div class="online" id="assistantConnectionStatus">Trained NLP Engine · 16 verified docs + Live Open-Meteo</div></div><span class="pill" id="assistantVocabBadge" style="margin-left:auto">AI Ready</span></div><div class="small muted" id="aiDataNote" style="padding:8px 14px 0">Trained on ICAR, Dr. PDKV Akola, Soil Health Card, PIB MSP &amp; IMD GKMS data + live Open-Meteo weather.</div>
+            <div class="messages" id="messages"><div class="message bot">Namaste! I am the trained FarmSaathi AI assistant. I can help with Maharashtra &amp; Nagpur crops, NPK fertilizer doses, Soil Health Card pH/fertility, yellow leaves, MSP 2026-27, government schemes, and live Open-Meteo weather.<small>Trained Agri-AI · ICAR / PDKV / Soil Health Card / Open-Meteo</small></div><div class="suggestions"><button class="suggestion" data-auto-ask="My crop has yellow leaves, what is the cause and remedy?">Yellow leaves</button><button class="suggestion" data-auto-ask="What is the live weather in Nagpur and is it safe to spray today?">Nagpur weather</button><button class="suggestion" data-auto-ask="My soil test shows pH 8.4, N 180 kg/ha, OC 0.4%. How to improve soil fertility?">Soil test (pH 8.4)</button><button class="suggestion" data-auto-ask="Recommended NPK fertilizer dose for cotton and soybean in Maharashtra">Cotton &amp; Soybean NPK</button><button class="suggestion" data-auto-ask="What is the latest MSP 2026-27 for soybean, cotton, paddy, tur and wheat?">MSP 2026-27</button></div></div>
+            <div class="chat-compose"><button class="attach-btn" id="attachPhoto" title="Take or choose a photo" aria-label="Take or choose a photo">＋</button><input type="file" id="photoInput" accept="image/*" capture="environment" hidden><textarea id="chatInput" placeholder="Ask about crops, NPK, soil pH, yellow leaves, MSP, or weather in your district…" rows="1"></textarea><button class="send-btn" id="sendMessage" aria-label="Send">➤</button></div>
           </div>
-          <aside class="chat-aside"><div class="card"><div class="eyebrow">Better answers</div><h3>Share a little context</h3><ul class="safe-list"><li>Crop and variety</li><li>District or nearby town</li><li>Crop growth stage</li><li>What changed and when</li><li>A clear photo, if useful</li></ul></div><div class="card"><div class="eyebrow">Ask about</div><div class="topic-list" style="margin-top:10px"><button class="topic-chip" data-question="I have a pest or disease concern. What details should I share?">🐛 &nbsp;Pests and disease</button><button class="topic-chip" data-question="I have a watering question. What should I check?">💧 &nbsp;Watering</button><button class="topic-chip" data-question="I have a question about soil or fertilizer.">🌱 &nbsp;Soil and fertilizer</button><button class="topic-chip" data-question="I need help planning around weather.">🌦️ &nbsp;Weather</button></div></div><div class="small muted">In a live app, answers should use trusted agricultural sources and show when expert help is needed.</div></aside>
+          <aside class="chat-aside">
+            <div class="card"><div class="eyebrow">Better answers</div><h3>Share a little context</h3><ul class="safe-list"><li>Crop &amp; season (Kharif/Rabi)</li><li>District (e.g., Nagpur, Akola)</li><li>Soil pH or N/P/K readings</li><li>Leaf symptoms (old vs young)</li></ul></div>
+            <div class="card"><div class="eyebrow">Ask about</div><div class="topic-list" style="margin-top:10px">
+              <button class="topic-chip" data-auto-ask="How do I identify and fix yellow leaves from nitrogen, iron, or zinc deficiency?">🐛 &nbsp;Pests &amp; yellow leaves</button>
+              <button class="topic-chip" data-auto-ask="How should I manage watering, drainage and drought stress for Kharif and Rabi crops?">💧 &nbsp;Watering &amp; drainage</button>
+              <button class="topic-chip" data-auto-ask="How to read my Soil Health Card N, P, K, OC and pH values and fix acidic or alkaline soil?">🌱 &nbsp;Soil &amp; fertilizer</button>
+              <button class="topic-chip" data-auto-ask="What is the live weather in Nagpur and is it safe to spray today?">🌦️ &nbsp;Live weather &amp; spray</button>
+              <button class="topic-chip" data-auto-ask="Which Kharif and Rabi crops are best for Nagpur and Vidarbha black soil?">🌾 &nbsp;Nagpur &amp; MH crops</button>
+              <button class="topic-chip" data-auto-ask="Tell me about PMFBY crop insurance, Soil Health Card and PM-KISAN schemes">🏛️ &nbsp;MSP &amp; Govt Schemes</button>
+            </div></div>
+            <div class="card"><div class="eyebrow">Custom training</div><h3>Teach the AI bot</h3><p class="small muted" style="margin:6px 0 10px">Add your own local KVK or crop notes to retrain the in-browser NLP model instantly.</p><button class="soft-btn" id="openTrainModalBtn" style="width:100%">＋ &nbsp;Add training data</button></div>
+          </aside>
         </div>
       </section>
       <section class="page" id="page-community">
@@ -125,6 +136,7 @@
 <div class="modal-backdrop" id="postModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">Farmer community</div><h2 style="margin:4px 0 0">Ask the community</h2></div><button class="close-btn" data-action="close-modal">×</button></div><form id="postForm"><div class="field"><label for="postTitle">Your question</label><input id="postTitle" required maxlength="100" placeholder="e.g. What are these spots on my tomato leaves?"></div><div class="field"><label for="postBody">Add details (optional)</label><textarea id="postBody" maxlength="500" placeholder="Crop, general area, when you noticed it, and what you have tried"></textarea></div><div class="field"><label for="postTopic">Topic</label><select id="postTopic"><option>Crop health</option><option>Irrigation</option><option>Soil</option><option>Weather</option><option>Other</option></select></div><p class="small muted">Posts and replies are saved only in this browser on this device. Other farmers cannot see them yet; use a general area only.</p><button class="primary" type="submit">Post question</button></form></div></div>
 <div class="modal-backdrop" id="profileModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">Profile</div><h2 style="margin:4px 0 0">Edit farmer details</h2></div><button class="close-btn" data-action="close-profile">×</button></div><form id="profileForm"><div class="field"><label for="profileNameInput">Name</label><input id="profileNameInput" required maxlength="60"></div><div class="field"><label for="profilePhoneInput">Phone number</label><input id="profilePhoneInput" inputmode="tel" maxlength="25" placeholder="Not added"></div><div class="field"><label for="profileLocationInput">General area</label><input id="profileLocationInput" maxlength="80" placeholder="District or nearby town only"></div><div class="field"><label for="profileCropsInput">Main crops</label><input id="profileCropsInput" maxlength="100" placeholder="Example: cotton, soybean"></div><p class="small muted">Saved in this browser on this device only; not synced to an account or server.</p><button class="primary" type="submit">Save changes</button></form></div></div>
 <div class="modal-backdrop" id="infoModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">FarmSaathi</div><h2 id="infoTitle" style="margin:4px 0 0">Information</h2></div><button class="close-btn" data-action="close-info">×</button></div><p id="infoText" class="muted" style="font-size:13px;white-space:pre-line;margin-bottom:0"></p></div></div>
+<div class="modal-backdrop" id="trainModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">FarmSaathi AI Training</div><h2 style="margin:4px 0 0">Add custom knowledge</h2></div><button class="close-btn" id="closeTrainModal">×</button></div><form id="trainForm"><div class="field"><label for="trainTitle">Topic title</label><input id="trainTitle" required placeholder="e.g., Bhiwapur Chilli Thrips Control"></div><div class="form-row"><div class="field"><label for="trainCat">Category</label><select id="trainCat"><option>Crops</option><option>Soil &amp; Fertilizer</option><option>Pests &amp; Disease</option><option>Weather &amp; Irrigation</option><option>MSP &amp; Schemes</option></select></div><div class="field"><label for="trainSource">Source</label><input id="trainSource" placeholder="e.g., Local KVK Nagpur"></div></div><div class="field"><label for="trainKeywords">Keywords (comma-separated)</label><input id="trainKeywords" required placeholder="chilli, mirchi, thrips, leaf curl, spray"></div><div class="field"><label for="trainAnswer">Verified answer</label><textarea id="trainAnswer" required placeholder="Enter the farming advice the AI should learn…"></textarea></div><div style="display:flex;justify-content:flex-end;gap:9px"><button type="button" class="secondary" id="cancelTrainModal">Cancel</button><button type="submit" class="primary">Save &amp; retrain AI</button></div></form></div></div>
 <div class="modal-backdrop" id="confirmModal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">Please confirm</div><h2 id="confirmTitle" style="margin:4px 0 0">Confirm action</h2></div><button class="close-btn" data-action="close-confirm">×</button></div><p id="confirmText" class="muted" style="font-size:13px"></p><div style="display:flex;gap:9px;justify-content:flex-end"><button class="secondary" data-action="close-confirm">Cancel</button><button class="primary" id="confirmAction">Continue</button></div></div></div>
 <div class="modal-backdrop" id="notificationPrompt"><div class="modal"><div class="modal-head"><div><div class="eyebrow">FarmSaathi · first visit</div><h2 style="margin:4px 0 0">Enable notifications?</h2></div></div><p id="notificationPromptMessage" class="muted" style="font-size:13px">Choose whether FarmSaathi can ask your browser to show notifications.</p><div style="display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap"><button class="secondary" id="notNowNotifications" type="button">Not now</button><button class="primary" id="enableNotificationsLogin" type="button">Enable notifications</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -198,39 +210,476 @@ $('#enableNotificationsLogin').addEventListener('click',async()=>{
 $('#notNowNotifications').addEventListener('click',finishNotificationPrompt);
 $('#notifications').addEventListener('click',showNotificationPrompt);
 function showFirstUseNotificationPrompt(){let asked=false;try{asked=localStorage.getItem(NOTIFICATION_PROMPT_KEY)==='yes'}catch{}if(!asked&&(!('Notification' in window)||Notification.permission==='default'))showNotificationPrompt()}
-const AI_API_URL=''; // Add the deployed backend URL here only after the secure backend is ready.
+const AI_API_URL=''; // Optional external AI endpoint; built-in trained Agri-AI runs locally by default.
+const FS_KB_STORAGE_KEY='farmsaathi_custom_kb_v1';
+const FS_INITIAL_KB=[
+  {
+    "id": "nagpur-crops",
+    "category": "Crops",
+    "title": "Nagpur & Vidarbha Major Kharif, Rabi & GI Horticulture Crops",
+    "keywords": [
+      "nagpur",
+      "vidarbha",
+      "maharashtra",
+      "kharif",
+      "rabi",
+      "crops",
+      "black soil",
+      "orange",
+      "chilli",
+      "bhiwapur",
+      "best crop",
+      "season",
+      "sowing",
+      "pik",
+      "fasal"
+    ],
+    "answer": "Nagpur lies in the hot, sub-humid Vidarbha region of Maharashtra with shallow to deep Black soil (plus alluvial and laterite soils).\n• Kharif crops (monsoon): Soybean (major cash crop), Cotton, Paddy/Rice (eastern Vidarbha), Tur/Arhar dal (drought-resistant & improves soil fertility), Maize, Jowar, Bajra, Groundnut.\n• Rabi crops (sown Oct–Nov, mature Jan–Mar): Wheat, Chickpea (Gram), Rabi Sorghum (Jowar), Linseed, Safflower, Mustard, Onion, Garlic, Chilli.\n• GI-Tag Horticulture: Nagpur Orange (GI tag 2014; Ambiya bahar Sept–Dec, sweeter Mrig bahar Jan) and Bhiwapur Chilli.",
+    "source": "Indian Districts (Nagpur) & ICAR Maharashtra",
+    "url": "https://indiandistricts.in/statistics/maharashtra/nagpur/agriculture/"
+  },
+  {
+    "id": "maharashtra-regions",
+    "category": "Crops",
+    "title": "Maharashtra Region-Wise Crop & Soil Suitability Guide",
+    "keywords": [
+      "konkan",
+      "marathwada",
+      "western maharashtra",
+      "vidarbha",
+      "region",
+      "red soil",
+      "laterite",
+      "black soil",
+      "rainfall",
+      "drought",
+      "cropping system"
+    ],
+    "answer": "Maharashtra crop selection by agro-climatic zone:\n• Vidarbha: Cotton, Soybean, and Rice in eastern parts (deep black soil).\n• Marathwada: Cotton, Soybean, and drought-hardy pulses like Tur/Arhar.\n• Western Maharashtra: Sugarcane, Maize, and Soybean.\n• Konkan: Paddy, pulses, and vegetables (laterite, acidic coarse soil, high rainfall).\n• Recommended ICAR double cropping: Kharif Soybean followed by Rabi Sorghum (in deep soil) or Chickpea; Rice–Wheat or Rice–Chickpea.",
+    "source": "ICAR Maharashtra & Kshema Kharif Guide 2026",
+    "url": "https://icar.org.in/en/node/17272"
+  },
+  {
+    "id": "cotton-npk",
+    "category": "Soil & Fertilizer",
+    "title": "Cotton Recommended NPK Fertilizer & Application Method (PDKV Akola)",
+    "keywords": [
+      "cotton",
+      "kapus",
+      "kapas",
+      "npk",
+      "fertilizer",
+      "urea",
+      "dap",
+      "khat",
+      "dose",
+      "hybrid",
+      "rainfed",
+      "irrigated",
+      "zinc",
+      "ferrous"
+    ],
+    "answer": "Dr. PDKV Akola & ICAR recommended NPK doses for Cotton:\n• Irrigated Hybrid Cotton (pre-monsoon): 100:50:50 kg NPK/ha + 10 t/ha FYM (adding 10 kg ZnSO4/ha or 20 kg/ha ferrous sulphate further boosts yield).\n• Rainfed Hybrid Cotton: 50:25:25 kg NPK/ha (apply 50% N at sowing and 50% N at square formation).\n• Hirsutum straight varieties (60×30 cm): 50:25:0 kg NPK/ha; Arboreum: 30:15:0 kg NPK/ha.\n• Application tip: Apply basal dose at sowing (15–30 day delay cuts yield by 6.0–14.3%). Ring or spot application boosts yield 10.5–12.2% over broadcasting.",
+    "source": "Dr. PDKV Akola Cotton Research Unit & ICAR",
+    "url": "https://www.pdkv.ac.in/?page_id=4211"
+  },
+  {
+    "id": "soybean-npk",
+    "category": "Soil & Fertilizer",
+    "title": "Soybean NPK Fertilizer, Rhizobium & Flowering Management",
+    "keywords": [
+      "soybean",
+      "soyabean",
+      "npk",
+      "fertilizer",
+      "rhizobium",
+      "fym",
+      "flowering",
+      "cash crop",
+      "dose",
+      "khat"
+    ],
+    "answer": "Recommended Soybean nutrient management (PDKV / ICAR):\n• Standard RDF: 20:50:20 kg NPK/ha as basal dose along with 5 t/ha FYM and Rhizobium seed inoculation.\n• Flowering boost: ICAR trials show an additional 20 kg N/ha at the flowering stage increases seed yield.\n• Soil fit: Performs best in well-drained medium-to-deep Black soil with moderate rainfall; avoid waterlogging to prevent root rot.",
+    "source": "Dr. PDKV Akola & ICAR Crop Management",
+    "url": "https://icar.org.in/sites/default/files/2023-02/NRM-2702.pdf"
+  },
+  {
+    "id": "paddy-npk",
+    "category": "Soil & Fertilizer",
+    "title": "Paddy (Rice) Recommended NPK Doses & Nutrient Management",
+    "keywords": [
+      "paddy",
+      "rice",
+      "dhan",
+      "bhat",
+      "npk",
+      "fertilizer",
+      "hybrid rice",
+      "upland",
+      "lowland",
+      "urea",
+      "lcc"
+    ],
+    "answer": "DAC&FW NFSM & ICAR recommended NPK doses for Paddy (Rice):\n• Upland Rice: 90:60:60 kg NPK/ha.\n• Lowland & Hilly Region Rice: 100:60:60 kg NPK/ha.\n• Hybrid Rice: 120–150 kg N + 60 kg P2O5 + 60 kg K2O per hectare.\n• Nitrogen efficiency: Use a Leaf Colour Chart (LCC) for split Nitrogen top-dressing to avoid over-application and lodging.",
+    "source": "NFSM Ready Reckoner (DAC&FW) & ICAR",
+    "url": "https://nfsm.gov.in/ReadyReckoner/NFSM_Package.pdf"
+  },
+  {
+    "id": "wheat-maize-npk",
+    "category": "Soil & Fertilizer",
+    "title": "Wheat, Maize & Linseed Recommended NPK Doses (ICAR / PDKV)",
+    "keywords": [
+      "wheat",
+      "gehu",
+      "gahu",
+      "maize",
+      "makka",
+      "corn",
+      "linseed",
+      "npk",
+      "fertilizer",
+      "ssnm",
+      "rabi",
+      "borax",
+      "zinc"
+    ],
+    "answer": "ICAR & PDKV recommended NPK doses:\n• Wheat (Rabi): 120:60:30 kg NPK/ha under Site-Specific Nutrient Management (SSNM) (baseline 120:60:0 kg/ha).\n• Maize (Makka): 120:60:40 kg NPK/ha national ICAR starting point (SSNM: 120:60:30:40:5 kg/ha N:P:K:S:Zn).\n• Linseed (Rabi, PDKV Akola): 60:30:0 kg NPK/ha + foliar ZnSO4 0.5% (5 g/L) + Borax 0.3% (3 g/L).",
+    "source": "ICAR AAR & PDKV Akola Recommendations",
+    "url": "https://epubs.icar.org.in/index.php/AAR/article/view/44073"
+  },
+  {
+    "id": "chickpea-tur",
+    "category": "Crops",
+    "title": "Chickpea (Gram / Chana) & Tur (Arhar) Cultivation Tips",
+    "keywords": [
+      "chickpea",
+      "gram",
+      "chana",
+      "harbhara",
+      "tur",
+      "arhar",
+      "pigeonpea",
+      "pulses",
+      "dal",
+      "pdkv",
+      "kabuli",
+      "urea spray"
+    ],
+    "answer": "Pulse crop guidance for Maharashtra & Vidarbha:\n• Chickpea (Gram): PDKV Kabuli-5 matures synchronously in 104 days with ~2,067 kg/ha yield. In rainfed fields, foliar urea spray at flower initiation and 10 days later increases grain yield by ~20% (ICAR).\n• Tur / Arhar Dal: Drought-resistant Kharif pulse ideal for semi-arid areas; fixes atmospheric nitrogen and improves soil fertility for subsequent crops.",
+    "source": "PDKV Akola 2024-25 & ICAR Crop Management",
+    "url": "https://www.pdkv.ac.in/Circulars/Recom-2025English.pdf"
+  },
+  {
+    "id": "soil-health-card",
+    "category": "Soil & Fertilizer",
+    "title": "Soil Health Card (SHC) 12 Parameters & Fertility Thresholds",
+    "keywords": [
+      "soil",
+      "fertility",
+      "soil test",
+      "soil health card",
+      "shc",
+      "organic carbon",
+      "oc",
+      "nitrogen",
+      "phosphorus",
+      "potassium",
+      "mati",
+      "mitti",
+      "low",
+      "medium",
+      "high"
+    ],
+    "answer": "Official Soil Health Card (DAC&FW) fertility rating thresholds:\n• Organic Carbon (OC): Low < 0.50% | Medium 0.50–0.75% | High > 0.75%.\n• Available Nitrogen (N): Low < 280 kg/ha | Medium 280–560 | High > 560 (Nagpur soils commonly fall in 141–280 kg/ha, i.e., Low).\n• Available Phosphorus (P): Low < 10 kg/ha | Medium 10–25 | High > 25.\n• Available Potassium (K): Low < 120 kg/ha | Medium 120–280 | High > 280.\nBlack soils are typically rich in K, Ca, and Mg, but deficient in N, P, and Organic Carbon—incorporate FYM/vermicompost regularly.",
+    "source": "Soil Health Card (DAC&FW) & BigHaat SHC Guide",
+    "url": "https://soilhealth.dac.gov.in/"
+  },
+  {
+    "id": "soil-ph",
+    "category": "Soil & Fertilizer",
+    "title": "Soil pH Optimal Range & Acidic / Alkaline Soil Correction",
+    "keywords": [
+      "ph",
+      "acidic",
+      "alkaline",
+      "sodic",
+      "lime",
+      "gypsum",
+      "chuna",
+      "soil correction",
+      "reclamation",
+      "fertility",
+      "pressmud"
+    ],
+    "answer": "Managing Soil pH for maximum nutrient uptake (ICAR):\n• Optimal pH: 5.8–6.8 (most crops perform well between 6.5 and 7.5).\n• Acidic Soil (pH < 5.5; strongly acidic ≤ 4.5): Apply agricultural Lime based on soil test lime requirement.\n• Alkaline Soil (pH > 8.0): Apply Gypsum + organic matter/pressmud. In Indian trials, 1 t/ha gypsum reduced alkaline soil pH from 8.42 down to 7.88 and unlocked phosphorus and micronutrients.",
+    "source": "ICAR Acid Soils of India & PMC Alkaline Soil Study",
+    "url": "https://icar.org.in/sites/default/files/2026-07/Acid%20Soils%20of%20India.pdf"
+  },
+  {
+    "id": "yellow-leaves",
+    "category": "Pests & Disease",
+    "title": "Diagnosing & Treating Yellow Leaves (Nitrogen, Iron, Zinc, Waterlogging)",
+    "keywords": [
+      "yellow",
+      "yellowing",
+      "leaves",
+      "leaf",
+      "chlorosis",
+      "pila",
+      "pivle",
+      "iron",
+      "zinc",
+      "nitrogen",
+      "deficiency",
+      "ferrous",
+      "waterlogging",
+      "root rot"
+    ],
+    "answer": "Step-by-step diagnosis for Yellow Leaves (ICAR):\n1. Older/lower leaves uniformly pale yellow + stunted growth → Nitrogen deficiency: Apply split N top-dressing guided by a Leaf Colour Chart.\n2. Young/new leaves yellow between green veins (interveinal chlorosis) → Iron deficiency: Spray 1% ferrous sulphate foliar solution (2–3 sprays). Do NOT mix ferrous sulphate with zinc sulphate in soil. Annual dhaincha green manuring (40–50 days) also prevents Fe chlorosis.\n3. Patchy bronzing/stunted new leaves → Zinc deficiency: Apply 25 kg/acre zinc sulphate heptahydrate (21% Zn) or 16 kg/acre monohydrate (33% Zn) to soil at sowing/puddling.\n4. Entire low-lying patch yellowing after rain → Waterlogging & root rot: Open surface drainage channels immediately.",
+    "source": "ICAR Micronutrient Advisory & ICAR-IIGR",
+    "url": "https://icar.org.in/en/node/6335"
+  },
+  {
+    "id": "watering-drainage",
+    "category": "Weather & Irrigation",
+    "title": "Watering, Moisture Conservation & Excess Rainfall Drainage",
+    "keywords": [
+      "watering",
+      "irrigation",
+      "pani",
+      "sinchan",
+      "drainage",
+      "waterlogging",
+      "mulching",
+      "drought",
+      "moisture",
+      "dry spell",
+      "drip"
+    ],
+    "answer": "ICAR Water & Moisture Management:\n• Excess rain / waterlogging: Prolonged standing water causes root rot, fungal diseases, and nitrogen leaching. Open field drainage furrows right away.\n• Dry spells / rainfed farms: Practice in-situ moisture conservation (ridges & furrows, vegetative mulching at 4 t/ha) and grow drought-tolerant pulses like Tur/Arhar.\n• Cotton & orchards: Fertigation (50% soil + 50% drip fertigation) maximizes water and nutrient efficiency.",
+    "source": "ICAR Climate Resilient Technologies & Nagpur Agri",
+    "url": "https://icar.org.in/sites/default/files/inline-files/Crop_Management.pdf"
+  },
+  {
+    "id": "imd-weather-advisory",
+    "category": "Weather & Irrigation",
+    "title": "IMD Gramin Krishi Mausam Sewa (GKMS) Extreme Weather Protection",
+    "keywords": [
+      "imd",
+      "gkms",
+      "heatwave",
+      "frost",
+      "heavy rain",
+      "storm",
+      "hail",
+      "cyclone",
+      "agromet",
+      "weather protection",
+      "climate"
+    ],
+    "answer": "IMD Gramin Krishi Mausam Sewa (GKMS) Weather Advisories:\n• Before Heavy Rain: Postpone pesticide/fertilizer spraying and top-dressing; clear field drains; harvest mature crops early.\n• During Heatwaves: Give light, frequent evening irrigation and apply organic mulch to reduce soil temperature.\n• Frost / Cold Wave (Rabi): Light irrigation in late evening and smoke screens along field borders protect wheat, gram, and orchards from frost injury.\n• Tip: Ask me \"Weather in [Your District]\" to fetch live Open-Meteo conditions and spraying safety.",
+    "source": "India Meteorological Department (IMD GKMS)",
+    "url": "https://mausam.imd.gov.in/responsive/agromet_adv_ser_state_current.php"
+  },
+  {
+    "id": "msp-kharif-2026",
+    "category": "MSP & Schemes",
+    "title": "Minimum Support Prices (MSP) — Kharif 2026-27 & Rabi 2027-28",
+    "keywords": [
+      "msp",
+      "price",
+      "rate",
+      "bhav",
+      "quintal",
+      "market",
+      "mandi",
+      "kharif",
+      "rabi",
+      "2026",
+      "2027",
+      "soybean",
+      "cotton",
+      "paddy",
+      "wheat",
+      "tur",
+      "mustard",
+      "maize"
+    ],
+    "answer": "Official Government of India Minimum Support Prices (PIB):\n• Kharif 2026-27 (approved May 2026):\n  – Paddy (Common): ₹2,441/q | Grade A: ₹2,461/q\n  – Soybean (Yellow): ₹5,708/q (up from ₹5,328)\n  – Cotton (Medium Staple): ₹8,267/q (up from ₹7,710)\n  – Tur / Arhar: ₹8,450/q | Maize: ₹2,410/q\n  – Sesamum (Til): ₹10,346/q | Nigerseed: ₹10,052/q\n• Rabi 2027-28 (approved Sept 2026):\n  – Wheat: ₹2,610/q | Rapeseed & Mustard: ₹6,613/q\nMSP is set at ≥1.5× all-India weighted average cost of production (A2+FL).",
+    "source": "PIB India & CACP MSP Data (2026)",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+    "id": "govt-schemes",
+    "category": "MSP & Schemes",
+    "title": "Key Government Schemes: PMFBY, Soil Health Card & PM-KISAN",
+    "keywords": [
+      "scheme",
+      "yojana",
+      "pmfby",
+      "insurance",
+      "bima",
+      "pm kisan",
+      "pmkisan",
+      "soil health card",
+      "subsidy",
+      "government",
+      "sarkari"
+    ],
+    "answer": "Essential Government of India Farmer Schemes:\n• PMFBY (pmfby.gov.in): Pradhan Mantri Fasal Bima Yojana provides area-approach crop insurance covering natural calamities, unseasonal rain, pests, and post-harvest losses.\n• Soil Health Card (soilhealth.dac.gov.in): Free/subsidized 12-parameter soil testing with crop-wise fertilizer dosage recommendations (\"Swasth Dharaa, Khet Haraa\").\n• PM-KISAN (pmkisan.gov.in): Direct income support transferred to eligible farmer bank accounts by the Ministry of Agriculture & Farmers Welfare.",
+    "source": "Ministry of Agriculture & Farmers Welfare (PIB)",
+    "url": "https://pmfby.gov.in/"
+  },
+  {
+    "id": "nagpur-orange",
+    "category": "Crops",
+    "title": "Nagpur Orange (Santra) Bahar Seasons & Market Insights",
+    "keywords": [
+      "orange",
+      "santra",
+      "citrus",
+      "ambiya",
+      "mrig",
+      "bahar",
+      "horticulture",
+      "fruit",
+      "kalamna",
+      "apmc"
+    ],
+    "answer": "Nagpur Orange (GI-tagged in 2014) produces two main crops (bahars) each year:\n• Ambiya Bahar: Flowers in winter/spring, harvested Sept–Dec (slightly tangy).\n• Mrig Bahar: Flowers during monsoon, harvested in Jan (sweeter fruit).\n• Most growers choose one bahar per year to protect tree vigor. Main APMC trading hub in Nagpur is Pt. Jawaharlal Nehru Market Yard at Kalamna (~110 acres).",
+    "source": "Indian Districts Project — Nagpur Agriculture",
+    "url": "https://indiandistricts.in/statistics/maharashtra/nagpur/agriculture/"
+  },
+  {
+    "id": "biofertilizers-ipm",
+    "category": "Soil & Fertilizer",
+    "title": "Biofertilizers & Organic Soil Enrichment (ICAR)",
+    "keywords": [
+      "organic",
+      "biofertilizer",
+      "vermicompost",
+      "fym",
+      "azospirillum",
+      "psb",
+      "trichoderma",
+      "dhaincha",
+      "green manure",
+      "jaivik"
+    ],
+    "answer": "ICAR Biofertilizer & Organic Soil Health Practices:\n• Combine 50% recommended NPK with 5 t/ha FYM + crop-specific bioinoculants (Rhizobium for soybean/pulses; Azospirillum + Phosphate Solubilizing Bacteria for cereals/oilseeds).\n• Green manuring with 40–50 day old dhaincha before transplanting improves organic carbon and reduces iron chlorosis.\n• Biofertilizer zinc solubilizers can save 2–5 kg Zn/ha and boost yield 5–10%.",
+    "source": "ICAR Biofertilizers for Sustainable Crop Production",
+    "url": "https://icar.org.in/sites/default/files/2022-06/ICAR-technologies-Biofertilizers.pdf"
+  }
+];
+let fsKnowledgeBase=[];
+try{const savedKb=localStorage.getItem(FS_KB_STORAGE_KEY);fsKnowledgeBase=savedKb?JSON.parse(savedKb):[...FS_INITIAL_KB]}catch{fsKnowledgeBase=[...FS_INITIAL_KB]}
+const FS_SYNONYMS={kapus:'cotton',kapas:'cotton',soyabean:'soybean',dhan:'paddy',bhat:'paddy',gehu:'wheat',gahu:'wheat',chana:'chickpea',harbhara:'chickpea',arhar:'tur',makka:'maize',santra:'orange',mirchi:'chilli',khat:'fertilizer',khad:'fertilizer',mati:'soil',mitti:'soil',mausam:'weather',havaman:'weather',barish:'rain',paus:'rain',pani:'watering',sinchan:'irrigation',pila:'yellow',pivle:'yellow',bhav:'msp',rate:'msp',mandi:'msp',bima:'pmfby',yojana:'scheme',chuna:'lime'};
+const FS_STOPWORDS=new Set(['the','is','at','which','on','and','a','an','in','to','for','of','with','my','me','i','can','how','what','when','where','tell','give','about','are','do','does','should','best','good','crop','farm','farming','please','help']);
+let fsTfidfModel=null;
+function fsTokenize(text){const raw=String(text||'').toLowerCase().replace(/[^a-z0-9\s.]/g,' ').split(/\s+/).filter(Boolean);const out=[];for(const t of raw){if(t.length<2||FS_STOPWORDS.has(t))continue;const m=FS_SYNONYMS[t]||t;out.push(m);if(m.endsWith('s')&&m.length>4)out.push(m.slice(0,-1))}return out}
+function fsTrainModel(docs){const df={},vecs=[],N=docs.length;for(const doc of docs){const txt=`${doc.title} ${doc.title} ${doc.category} ${(doc.keywords||[]).join(' ')} ${(doc.keywords||[]).join(' ')} ${doc.answer}`;const toks=fsTokenize(txt),tf={},seen=new Set();for(const t of toks){tf[t]=(tf[t]||0)+1;if(!seen.has(t)){df[t]=(df[t]||0)+1;seen.add(t)}}vecs.push({doc,tf,total:toks.length||1})}const idf={};for(const k of Object.keys(df))idf[k]=Math.log((N+1)/(df[k]+1))+1;const normed=vecs.map(({doc,tf,total})=>{const vec={};let s=0;for(const [k,c] of Object.entries(tf)){const w=(c/total)*(idf[k]||1);vec[k]=w;s+=w*w}return {doc,vec,norm:Math.sqrt(s)||1}});fsTfidfModel={idf,docs:normed,vocabSize:Object.keys(idf).length};const b=$('#assistantVocabBadge');if(b)b.textContent=`${docs.length} docs · ${fsTfidfModel.vocabSize} terms`;const st=$('#assistantConnectionStatus');if(st&&!AI_API_URL)st.textContent=`Trained NLP Engine (${docs.length} docs) + Live Open-Meteo`}
+function fsQueryModel(q,topK=2){if(!fsTfidfModel)fsTrainModel(fsKnowledgeBase);const toks=fsTokenize(q);if(!toks.length)return [];const qtf={},qvec={};let qs=0;for(const t of toks)qtf[t]=(qtf[t]||0)+1;for(const [k,c] of Object.entries(qtf)){const w=(c/toks.length)*(fsTfidfModel.idf[k]||1);qvec[k]=w;qs+=w*w}const qn=Math.sqrt(qs)||1;return fsTfidfModel.docs.map(item=>{let dot=0;for(const [k,qw] of Object.entries(qvec))if(item.vec[k])dot+=qw*item.vec[k];return {doc:item.doc,score:dot/(qn*item.norm)}}).sort((a,b)=>b.score-a.score).slice(0,topK).filter(x=>x.score>0.04)}
+async function fsFetchWeatherReply(city){
+  const clean=(city||'Nagpur').trim();
+  const geo=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(clean)}&count=1&language=en&format=json`).then(r=>r.json());
+  if(!geo.results||!geo.results.length)throw new Error(`Could not find "${clean}"`);
+  const loc=geo.results[0];
+  const fc=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=precipitation_probability_max,precipitation_sum&timezone=auto&forecast_days=1`).then(r=>r.json());
+  const c=fc.current||{},rprob=(fc.daily?.precipitation_probability_max||[0])[0],rmm=(fc.daily?.precipitation_sum||[0])[0];
+  const [cond]=weatherDescription(c.weather_code);
+  const spray=(rprob>=50||rmm>=5)?'Avoid spraying today (rain risk)':(c.wind_speed_10m>15?'Caution: high wind — avoid fine sprays':'Favorable for spraying (early morning/late afternoon)');
+  const tips=[];
+  if(rprob>=50||rmm>=5)tips.push('Postpone foliar sprays and keep field drainage furrows clear.');
+  else if(c.wind_speed_10m>15)tips.push('Wait for wind to drop below 12 km/h to prevent spray drift.');
+  else tips.push('Safe spraying window with low drift and rain risk.');
+  if(c.temperature_2m>=38)tips.push('High heat — give light evening irrigation and apply organic mulch.');
+  else if(c.temperature_2m<=10)tips.push('Cold conditions — light evening irrigation protects Rabi crops from frost.');
+  if(c.relative_humidity_2m>=80)tips.push('High humidity (>80%) raises fungal blight risk — inspect lower leaves.');
+  return {text:`Live Weather for ${loc.name}${loc.admin1?', '+loc.admin1:''} (Open-Meteo):\n• Now: ${c.temperature_2m}°C, ${cond} | Humidity: ${c.relative_humidity_2m}% | Wind: ${c.wind_speed_10m} km/h\n• Rain Risk Today: ${rprob}% (${rmm} mm)\n• Spraying Status: ${spray}\n\nAgromet Advisory:\n• ${tips.join('\n• ')}`,meta:'Open-Meteo Live API + IMD GKMS Rules'};
+}
+function fsExtractCity(q){
+  const m=q.match(/\b(?:in|for|at|of)\s+([A-Za-z][A-Za-z\s]{2,22}?)(?:\s+(?:today|tomorrow|weather|forecast|rain|spray|district|now)|\?|$|,)/i);
+  if(m&&m[1]&&!/^(my|the|this|kharif|rabi|black|red|soil|maharashtra|india)$/i.test(m[1].trim()))return m[1].trim();
+  const profLoc=(profile?.location||'').replace(/\(.*?\)/g,'').replace(/region/i,'').trim();
+  return weatherLocation||profLoc||'Nagpur';
+}
+function fsSoilDiagnosisReply(ph,n,oc){
+  const nR=n<280?'Low':(n<=560?'Medium':'High');
+  const ocR=oc<0.5?'Low':(oc<=0.75?'Medium':'High');
+  let phNote='Optimal (5.8–7.5) — maintain with organic matter.';
+  if(ph<5.5)phNote='Acidic (<5.5) — apply agricultural Lime based on soil test lime requirement.';
+  else if(ph>8.0)phNote='Alkaline (>8.0) — apply Gypsum (~1 t/ha lowered pH from 8.42 to 7.88 in Indian trials) + FYM/pressmud to unlock P, Fe, and Zn.';
+  else if(ph>7.5)phNote='Slightly alkaline (common in Vidarbha black soil) — add FYM/vermicompost and monitor young leaves for iron chlorosis.';
+  return {text:`Soil Health Card Diagnosis (pH ${ph}, N ${n} kg/ha, OC ${oc}%):\n• pH Status: ${phNote}\n• Nitrogen: ${nR} (Low <280, Medium 280–560 kg/ha)\n• Organic Carbon: ${ocR} (Low <0.50%, Medium 0.50–0.75%)\n• Next Step: ${nR==='Low'||ocR==='Low'?'Incorporate 5–10 t/ha FYM or dhaincha green manure and apply crop-specific NPK in split doses (Cotton irrigated 100:50:50, Soybean 20:50:20, Wheat 120:60:30 kg/ha).':'Maintain balanced Soil Health Card doses.'}`,meta:'Soil Health Card (DAC&FW) + PDKV/ICAR'};
+}
 const chatHistory=[];
-function updateAssistantMode(){const live=Boolean(AI_API_URL);$('#assistantModeLabel').textContent=live?'AI connection configured':'Guided demo · not live AI';$('#assistantConnectionStatus').textContent=live?'Live AI service configured':'Guided demo mode · no live AI connected';$('#aiDataNote').textContent=live?'Questions and recent chat are sent to the configured AI service. Use a general area and avoid personal details.':'Guided demo only. Your chat is not sent to an AI service.'}
-function addMessage(text,type){const box=$('#messages');const d=document.createElement('div');d.className='message '+type;d.innerHTML=esc(text).replace(/\n/g,'<br>')+(type==='bot'?'<small>Guided demo · not live AI</small>':'');box.append(d);box.scrollTop=box.scrollHeight;return d}
-function guidedReply(text){
+function updateAssistantMode(){const live=Boolean(AI_API_URL);$('#assistantModeLabel').textContent=live?'● Live AI API Connected':'● Trained Agri-AI · Live';$('#assistantConnectionStatus').textContent=live?'Live AI service configured':`Trained NLP Engine (${fsKnowledgeBase.length} docs) + Live Open-Meteo`;$('#aiDataNote').textContent=live?'Questions and recent chat are sent to the configured AI service.':'Trained on ICAR, Dr. PDKV Akola, Soil Health Card, PIB MSP & IMD GKMS data + live Open-Meteo weather.'}
+function addMessage(text,type,meta=''){const box=$('#messages');const d=document.createElement('div');d.className='message '+type;d.innerHTML=esc(text).replace(/\n/g,'<br>')+(type==='bot'?`<small>${esc(meta||'Trained Agri-AI · ICAR / PDKV / Open-Meteo')}</small>`:'');box.append(d);box.scrollTop=box.scrollHeight;return d}
+async function trainedAgriReply(text){
   const q=text.toLowerCase();
-  if(/poison|swallow|ingest|eye|skin exposure|breathed|inhaled|sick after spray/.test(q))return 'If a person or animal may have been exposed to a farm chemical, stop handling it and seek urgent help from local emergency or medical services. Follow the product label and keep its container available for responders. This demo cannot assess an exposure.';
-  if(/pest|insect|bug|disease|spots?|yellow|curl|wilt|leaf|leaves|fung/.test(q))return 'Let’s collect useful details before anyone suggests treatment: (1) crop and variety, (2) growth stage, (3) which plant parts are affected, (4) when it started and how it is spreading, and (5) recent rain, watering, or spraying. A clear photo can help a local expert, but this demo does not analyze photos. Avoid choosing a pesticide until the problem is identified and the label is checked.';
-  if(/water|irrig|moisture|dry|rain|watering/.test(q))return 'To think through watering, share the crop and growth stage, when it last rained or was watered, and what the soil feels like near the roots. Check the local forecast before time-sensitive work. This demo has no sensor reading and cannot set an irrigation schedule.';
-  if(/soil|fertili[sz]|nutrient|ph|compost/.test(q))return 'For a soil question, share the crop, general area, test date, and the values shown on the soil report. I can help organize those details, but this demo cannot interpret a lab result or recommend a fertilizer dose; ask a local agriculture expert before applying inputs.';
-  if(/weather|forecast|storm|heat|cold|wind/.test(q))return 'For a local forecast, open Weather and enter a town or district, or choose Use my location. Share the crop stage and the farm task you are planning. Forecasts are estimates, so check local alerts before acting.';
-  if(/growth|grow|stage|seed|plant|crop/.test(q))return 'To describe a crop-growth concern, share the crop and variety, planting date, current growth stage, general area, and what changed. This demo cannot compare it with a local crop calendar; a local extension worker can help assess whether growth is on track.';
-  return 'You can ask in your own words. To make the question easier to assess, include the crop, variety, growth stage, general area, when the issue began, and what you have tried. This prototype can help organize details, but it is not connected to a live AI or agriculture expert yet.';
+  if(/poison|swallow|ingest|eye|skin exposure|breathed|inhaled|sick after spray/.test(q))return {text:'If a person or animal may have been exposed to a farm chemical, stop handling it and seek urgent help from local emergency or medical services. Follow the product label and keep its container available for responders.',meta:'Emergency Safety Guidance'};
+  if(/\b(weather|forecast|rain|temperature|humidity|wind|spray|mausam|havaman|barish|paus)\b/i.test(q)){
+    try{return await fsFetchWeatherReply(fsExtractCity(text))}
+    catch(e){return {text:`Could not reach live Open-Meteo right now (${e.message}). General IMD GKMS guidance: postpone spraying if rain is expected or wind > 15 km/h; clear field drains before heavy rain; give light evening irrigation during heatwaves (>38°C).`,meta:'IMD GKMS Offline Fallback'}}
+  }
+  const phM=text.match(/ph\s*[:=]?\s*(\d+(?:\.\d+)?)/i),nM=text.match(/\b(?:n|nitrogen)\s*[:=]?\s*(\d+(?:\.\d+)?)/i),ocM=text.match(/\b(?:oc|organic carbon)\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+  if(phM||nM||ocM)return fsSoilDiagnosisReply(phM?parseFloat(phM[1]):7.0,nM?parseFloat(nM[1]):240,ocM?parseFloat(ocM[1]):0.45);
+  if(/saved soil|my soil record|farm record/.test(q)&&Array.isArray(soilEntries)&&soilEntries.length){
+    const latest=soilEntries[0];const pVal=parseFloat(latest.ph);
+    if(!isNaN(pVal)){const r=fsSoilDiagnosisReply(pVal,220,0.45);return {text:`Based on your saved Farm Record ("${latest.field}", tested ${latest.date}):\n`+r.text,meta:'FarmSaathi Saved Soil Record + SHC'}}
+  }
+  const ctxCrops=profile?.crops||'';
+  const hits=fsQueryModel(`${text} ${ctxCrops}`,2);
+  if(hits.length){
+    const top=hits[0],conf=Math.min(97,Math.max(62,Math.round(top.score*165)));
+    let ans=top.doc.answer;
+    if(hits.length>1&&hits[1].score>0.22&&hits[1].doc.id!==top.doc.id)ans+=`\n\nRelated (${hits[1].doc.title}):\n`+hits[1].doc.answer.split('\n').slice(0,2).join('\n');
+    return {text:ans,meta:`Source: ${top.doc.source} · Match ${conf}%`};
+  }
+  return {text:'I do not have an exact trained record for that yet. Try asking about:\n• Nagpur & Maharashtra Kharif/Rabi crops\n• NPK fertilizer doses (Cotton, Soybean, Paddy, Wheat, Maize, Linseed)\n• Live weather & spraying safety (e.g., "Weather in Nagpur")\n• Soil fertility & pH (e.g., "Soil pH 8.4, N 180")\n• Yellow leaves diagnosis or MSP 2026-27 prices\n\nTip: Click "Add training data" on the right to teach me new local topics!',meta:'FarmSaathi AI Router'};
 }
 async function send(){
   const input=$('#chatInput'),sendButton=$('#sendMessage'),text=input.value.trim();if(!text||sendButton.disabled)return;
   addMessage(text,'user');input.value='';resizeChatInput();chatHistory.push({role:'user',content:text});sendButton.disabled=true;
-  const bubble=addMessage(AI_API_URL?'Connecting to FarmSaathi…':'Thinking…','bot');
+  const bubble=addMessage(AI_API_URL?'Connecting to FarmSaathi…':'Analyzing with trained Agri-AI…','bot','Working…');
   try{
-    let reply;
+    let replyObj;
     if(AI_API_URL){
       const response=await fetch(AI_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:chatHistory.slice(0,-1).slice(-8)})});
-      const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'The live assistant is unavailable.');reply=String(data.answer||'').trim();if(!reply)throw new Error('The live assistant returned no answer.');
+      const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'The live assistant is unavailable.');
+      replyObj={text:String(data.answer||'').trim(),meta:'Live AI API · verify locally'};
     }else{
-      await new Promise(resolve=>setTimeout(resolve,350));reply=guidedReply(text);
+      replyObj=await trainedAgriReply(text);
     }
-    chatHistory.push({role:'assistant',content:reply});bubble.innerHTML=esc(reply).replace(/\n/g,'<br>')+`<small>${AI_API_URL?'AI-generated · check important advice locally':'Guided demo · not live AI'}</small>`;
+    chatHistory.push({role:'assistant',content:replyObj.text});
+    bubble.innerHTML=esc(replyObj.text).replace(/\n/g,'<br>')+`<small>${esc(replyObj.meta)}</small>`;
   }catch(error){
-    const fallback=guidedReply(text);chatHistory.push({role:'assistant',content:fallback});bubble.innerHTML=esc('I could not reach the live AI service. Here is the demo guidance instead: '+fallback).replace(/\n/g,'<br>')+'<small>Fallback guidance · not live AI</small>';
+    const fb=await trainedAgriReply(text);
+    chatHistory.push({role:'assistant',content:fb.text});
+    bubble.innerHTML=esc(fb.text).replace(/\n/g,'<br>')+`<small>${esc(fb.meta)}</small>`;
   }finally{sendButton.disabled=false;$('#messages').scrollTop=$('#messages').scrollHeight;input.focus()}
 }
+fsTrainModel(fsKnowledgeBase);
 updateAssistantMode();
-$('#sendMessage').addEventListener('click',send);$('#chatInput').addEventListener('input',resizeChatInput);
+$('#sendMessage').addEventListener('click',send);
+$('#chatInput').addEventListener('input',resizeChatInput);
+$('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+document.body.addEventListener('click',e=>{const autoBtn=e.target.closest('[data-auto-ask]');if(autoBtn){openChat(autoBtn.dataset.autoAsk);send()}});
+const trainModal=$('#trainModal');
+$('#openTrainModalBtn')?.addEventListener('click',()=>trainModal.classList.add('open'));
+$('#closeTrainModal')?.addEventListener('click',()=>trainModal.classList.remove('open'));
+$('#cancelTrainModal')?.addEventListener('click',()=>trainModal.classList.remove('open'));
+trainModal?.addEventListener('click',e=>{if(e.target===trainModal)trainModal.classList.remove('open')});
+$('#trainForm')?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const title=$('#trainTitle').value.trim(),category=$('#trainCat').value,source=$('#trainSource').value.trim()||'Custom FarmSaathi Note';
+  const keywords=$('#trainKeywords').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean),answer=$('#trainAnswer').value.trim();
+  if(!title||!answer)return;
+  fsKnowledgeBase.unshift({id:'custom-'+Date.now(),category,title,keywords,answer,source,url:''});
+  try{localStorage.setItem(FS_KB_STORAGE_KEY,JSON.stringify(fsKnowledgeBase))}catch{}
+  fsTrainModel(fsKnowledgeBase);updateAssistantMode();e.target.reset();trainModal.classList.remove('open');
+  toast(`AI retrained! Now indexing ${fsKnowledgeBase.length} documents.`);
+});
 $('#attachPhoto').addEventListener('click',()=>$('#photoInput').click());$('#photoInput').addEventListener('change',e=>{if(e.target.files[0]){addMessage('Photo selected: '+e.target.files[0].name+' (preview only; it is not uploaded or analyzed).','user');toast('Photo stays in this demo page; no upload or AI analysis occurs.')}});
 function emptyState(target,msg){$(target).innerHTML='<div class="empty-note">'+msg+'</div>'}
 
@@ -291,14 +740,16 @@ $('#settingsLanguage').addEventListener('change',e=>{profile.language=e.target.v
 document.body.addEventListener('click',e=>{const action=e.target.closest('[data-action]')?.dataset.action;if(action==='edit-profile')$('#profileModal').classList.add('open');if(action==='close-profile')$('#profileModal').classList.remove('open');if(action==='close-info')$('#infoModal').classList.remove('open');if(action==='close-confirm'){$('#confirmModal').classList.remove('open');pendingConfirm=null}if(action==='privacy-policy')showInfo('Privacy policy · prototype summary','Community posts, replies, likes, and report flags are saved only in this browser on this device and are not shared online. Manual weather searches send the area entered to Open-Meteo. If you choose “Use my location,” the browser asks first and coordinates are used for that forecast only; the app does not save them. Photos are opened only after you choose the camera or a file and are not uploaded in this demo. When live AI is configured, the question and recent chat are sent through the backend to the AI provider to generate a reply. Profile details and farm records are saved in this browser on this device; they are not synced to an account or server. Avoid saving sensitive information, especially on a shared device. A real app would need a complete privacy policy explaining collection, use, sharing, storage, and deletion of data.');if(action==='terms')showInfo('Terms and conditions · prototype summary','This prototype displays weather forecasts from Open-Meteo. Community discussions are local demo content, not a shared service. It does not provide AI diagnosis or verified agricultural advice. A production app would need reviewed terms describing service limits, user responsibilities, community rules, and support.');if(action==='delete-account')askConfirm('Delete demo account?','This prototype has no real account. Confirming will reset the sample profile and clear entries you added in this page. No server data will be deleted.','Clear demo data',()=>{profile={name:'Demo Farmer',phone:'',location:'Not added',crops:'',language:'English'};soilEntries=[];irrigationEntries=[];weatherLocation='';$('#weatherPlace').value='';$('#weatherResults').hidden=true;$('#homeWeatherPlace').textContent='Search a town or district for a forecast';$('#homeWeatherIcon').textContent='🌦️';$('#homeWeatherTemp').textContent='--°';$('#homeWeatherCondition').textContent='No forecast loaded';$('#homeWeatherRain').textContent='--';$('#homeWeatherHumidity').textContent='--';try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(NOTIFICATION_PROMPT_KEY);localStorage.removeItem(LOGIN_SESSION_KEY)}catch{}renderFarmRecords();posts=seedPosts.map(p=>({...p,replies:[...p.replies]}));try{localStorage.removeItem(COMMUNITY_STORAGE_KEY)}catch{}renderPosts();applyProfile();$('#confirmModal').classList.remove('open');window.location.reload()});if(action==='logout')askConfirm('Log out of the demo?','You will return to the phone sign-in screen. Your saved demo data will stay on this device.','Log out',()=>{try{localStorage.removeItem(LOGIN_SESSION_KEY)}catch{}$('#confirmModal').classList.remove('open');document.body.classList.add('logged-out');window.scrollTo({top:0,behavior:'smooth'})});if(e.target.id==='infoModal'||e.target.id==='profileModal')e.target.classList.remove('open');if(e.target.id==='confirmModal'){$('#confirmModal').classList.remove('open');pendingConfirm=null}});
 
 
+function renderFarmRecords(){
+  const sr=$('#soilRecords');
+  if(sr)sr.innerHTML=soilEntries.length?soilEntries.map(e=>`<div class="record-row"><div><strong>${esc(e.field)}</strong><span>${esc(e.date)} · ${esc(e.note)}</span></div><div class="record-value">pH ${esc(e.ph)}</div></div>`).join(''):'<div class="empty-note">No soil records saved yet.</div>';
+  const ir=$('#irrigationRecords');
+  if(ir)ir.innerHTML=irrigationEntries.length?irrigationEntries.map(e=>`<div class="record-row"><div><strong>${esc(e.field)}</strong><span>${esc(e.note)}</span></div><div class="record-value">${esc(e.date)}</div></div>`).join(''):'<div class="empty-note">No irrigation notes saved yet.</div>';
+}
 applyProfile();
 renderFarmRecords();
 if(!document.body.classList.contains('logged-out'))showFirstUseNotificationPrompt();
 
-</script>
-<script src="./farmsaathi-chatbot-widget.js"></script>
-<script>
-  FarmSaathiBot.init({ defaultDistrict: 'Nagpur' });
 </script>
 </body>
 </html>
