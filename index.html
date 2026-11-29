@@ -25,6 +25,20 @@
 
 
 .login-screen{min-height:100vh;padding:28px;display:grid;place-items:center;background:radial-gradient(ellipse at 20% 10%,#e4f0df 0,transparent 42%),var(--bg)}body:not(.logged-out) .login-screen{display:none}body.logged-out .app{display:none}.login-wrap{width:min(920px,100%)}.login-brand{display:flex;align-items:center;gap:11px;margin:0 0 24px 4px}.login-card{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 22px 60px #243e2c18}.login-art{min-height:400px;background:linear-gradient(155deg,#164b32,#28764e 58%,#a8cd82);position:relative;overflow:hidden;display:grid;place-items:center}.login-art:before,.login-art:after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;width:330px;height:330px;left:-95px;bottom:-170px}.login-art:after{width:430px;height:430px;left:auto;right:-210px;bottom:-250px}.sun{position:absolute;width:128px;height:128px;border-radius:50%;background:#e8f2b4;top:72px;right:75px;box-shadow:0 0 55px #e8f2b477}.field-lines{position:absolute;bottom:50px;left:35px;right:35px;height:170px;border-radius:48% 48% 0 0;background:repeating-linear-gradient(170deg,#d6e7a3 0 4px,#6ca45c 5px 14px,#286d48 15px 23px);display:flex;align-items:center;justify-content:center;font-size:33px;letter-spacing:18px;color:white;text-shadow:0 3px 8px #163c29}.login-art-label{position:absolute;left:26px;top:25px;color:#e8f2dd;font-size:10px;font-weight:800;letter-spacing:2px}.login-phone-row{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,1.25fr);gap:8px}.login-phone-row select{min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 8px;background:white;color:var(--ink);font-size:12px}.login-copy{padding:clamp(28px,5vw,54px);display:flex;flex-direction:column;justify-content:center}.login-copy h1{font-size:clamp(28px,4vw,38px);margin:25px 0 9px}.login-copy>p:not(.login-note){font-size:14px;line-height:1.7;margin-bottom:25px}.login-continue{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:14px}.login-note{font-size:11px;color:var(--muted);line-height:1.6;margin:14px 0 0}.otp-step{margin-top:15px}.otp-demo-code{margin:0 0 14px;font-size:12px}.otp-demo-code strong{font-size:14px}.login-status{min-height:18px;color:var(--green-dark);font-size:12px;margin:10px 0 0}.change-number{padding:8px 0;text-align:left}.login-footer{text-align:center;color:var(--muted);font-size:11px;margin-top:20px}@media(max-width:650px){.login-screen{padding:20px 15px}.login-brand{margin-bottom:17px}.login-card{grid-template-columns:1fr;border-radius:20px}.login-art{min-height:190px}.sun{width:80px;height:80px;top:30px;right:48px}.field-lines{height:85px;bottom:0;left:20px;right:20px;font-size:24px;letter-spacing:9px}.login-copy{padding:25px 22px 27px}.login-copy h1{margin-top:18px}.login-footer{margin-top:14px}}
+
+/* Lift AI assistant higher and keep clear of mobile bottom menu */
+#page-assistant .page-head{margin-bottom:12px}
+#page-assistant .chatbox{min-height:460px}
+#page-assistant .messages{min-height:280px;max-height:52vh;overflow-y:auto;padding:15px}
+@media(max-width:760px){
+  .content{padding:14px 14px calc(116px + env(safe-area-inset-bottom))!important}
+  #page-assistant .page-head{margin-bottom:10px}
+  #page-assistant .page-head h1{font-size:21px;margin-bottom:4px}
+  #page-assistant .chat-head{padding:12px 14px}
+  #page-assistant .chatbox{min-height:360px;max-height:calc(100dvh - 200px)}
+  #page-assistant .messages{min-height:190px;max-height:calc(100dvh - 340px);padding:12px}
+  #page-assistant .chat-compose{padding:10px 12px}
+}
 </style>
 </head>
 <body class="logged-out">
@@ -82,23 +96,22 @@
         <div class="warning-note" style="margin-top:16px">This prototype does not provide real crop diagnoses or treatment advice. For a serious crop issue, ask a qualified local agriculture expert.</div>
       </section>
       <section class="page" id="page-assistant">
-        <div class="page-head"><div><div class="eyebrow">Trained Agri-AI · ICAR / PDKV / Open-Meteo</div><h1>AI farm assistant</h1><p>Ask about crops, NPK fertilizers, soil fertility, yellow leaves, MSP 2026-27, or live local weather.</p></div><span class="pill" id="assistantModeLabel" style="background:var(--green-pale);color:var(--green-dark);padding:6px 12px;font-size:11px">● Trained Agri-AI · Live</span></div>
+        <div class="page-head"><div><div class="eyebrow">Simple Farm Helper</div><h1>AI farm assistant</h1><p>Ask in simple words about crops, fertilizer, soil, yellow leaves, prices, or weather.</p></div><span class="pill" id="assistantModeLabel" style="background:var(--green-pale);color:var(--green-dark);padding:6px 12px;font-size:11px">● Ready to help</span></div>
         <div class="chat-layout">
-          <div class="card chatbox"><div class="chat-head"><div class="bot-avatar">🌿</div><div><h2>FarmSaathi AI assistant</h2><div class="online" id="assistantConnectionStatus">Trained NLP Engine · 16 verified docs + Live Open-Meteo</div></div><span class="pill" id="assistantVocabBadge" style="margin-left:auto">AI Ready</span></div><div class="small muted" id="aiDataNote" style="padding:8px 14px 0">Trained on ICAR, Dr. PDKV Akola, Soil Health Card, PIB MSP &amp; IMD GKMS data + live Open-Meteo weather.</div>
-            <div class="messages" id="messages"><div class="message bot">Namaste! I am the trained FarmSaathi AI assistant. I can help with Maharashtra &amp; Nagpur crops, NPK fertilizer doses, Soil Health Card pH/fertility, yellow leaves, MSP 2026-27, government schemes, and live Open-Meteo weather.<small>Trained Agri-AI · ICAR / PDKV / Soil Health Card / Open-Meteo</small></div><div class="suggestions"><button class="suggestion" data-auto-ask="My crop has yellow leaves, what is the cause and remedy?">Yellow leaves</button><button class="suggestion" data-auto-ask="What is the live weather in Nagpur and is it safe to spray today?">Nagpur weather</button><button class="suggestion" data-auto-ask="My soil test shows pH 8.4, N 180 kg/ha, OC 0.4%. How to improve soil fertility?">Soil test (pH 8.4)</button><button class="suggestion" data-auto-ask="Recommended NPK fertilizer dose for cotton and soybean in Maharashtra">Cotton &amp; Soybean NPK</button><button class="suggestion" data-auto-ask="What is the latest MSP 2026-27 for soybean, cotton, paddy, tur and wheat?">MSP 2026-27</button></div></div>
-            <div class="chat-compose"><button class="attach-btn" id="attachPhoto" title="Take or choose a photo" aria-label="Take or choose a photo">＋</button><input type="file" id="photoInput" accept="image/*" capture="environment" hidden><textarea id="chatInput" placeholder="Ask about crops, NPK, soil pH, yellow leaves, MSP, or weather in your district…" rows="1"></textarea><button class="send-btn" id="sendMessage" aria-label="Send">➤</button></div>
+          <div class="card chatbox"><div class="chat-head"><div class="bot-avatar">🌿</div><div><h2>FarmSaathi helper</h2><div class="online" id="assistantConnectionStatus">Simple crop, soil &amp; live weather advice</div></div><span class="pill" id="assistantVocabBadge" style="margin-left:auto">Ready</span></div>
+            <div class="messages" id="messages"><div class="message bot">Namaste! I am your FarmSaathi helper. Ask me in simple words about crops, fertilizer, soil test, yellow leaves, mandi MSP prices, or today's weather.<small>FarmSaathi Helper</small></div><div class="suggestions"><button class="suggestion" data-auto-ask="My crop has yellow leaves, what should I do?">Yellow leaves?</button><button class="suggestion" data-auto-ask="What is the weather in Nagpur today and can I spray?">Today's weather</button><button class="suggestion" data-auto-ask="My soil pH is 8.4 and nitrogen is 180. What should I do?">Soil test help</button><button class="suggestion" data-auto-ask="How much fertilizer for cotton and soybean?">Fertilizer guide</button><button class="suggestion" data-auto-ask="What are the latest MSP crop prices?">Crop prices (MSP)</button></div></div>
+            <div class="chat-compose"><button class="attach-btn" id="attachPhoto" title="Take or choose a photo" aria-label="Take or choose a photo">＋</button><input type="file" id="photoInput" accept="image/*" capture="environment" hidden><textarea id="chatInput" placeholder="Ask a simple farming question…" rows="1"></textarea><button class="send-btn" id="sendMessage" aria-label="Send">➤</button></div>
           </div>
           <aside class="chat-aside">
-            <div class="card"><div class="eyebrow">Better answers</div><h3>Share a little context</h3><ul class="safe-list"><li>Crop &amp; season (Kharif/Rabi)</li><li>District (e.g., Nagpur, Akola)</li><li>Soil pH or N/P/K readings</li><li>Leaf symptoms (old vs young)</li></ul></div>
-            <div class="card"><div class="eyebrow">Ask about</div><div class="topic-list" style="margin-top:10px">
-              <button class="topic-chip" data-auto-ask="How do I identify and fix yellow leaves from nitrogen, iron, or zinc deficiency?">🐛 &nbsp;Pests &amp; yellow leaves</button>
-              <button class="topic-chip" data-auto-ask="How should I manage watering, drainage and drought stress for Kharif and Rabi crops?">💧 &nbsp;Watering &amp; drainage</button>
-              <button class="topic-chip" data-auto-ask="How to read my Soil Health Card N, P, K, OC and pH values and fix acidic or alkaline soil?">🌱 &nbsp;Soil &amp; fertilizer</button>
-              <button class="topic-chip" data-auto-ask="What is the live weather in Nagpur and is it safe to spray today?">🌦️ &nbsp;Live weather &amp; spray</button>
-              <button class="topic-chip" data-auto-ask="Which Kharif and Rabi crops are best for Nagpur and Vidarbha black soil?">🌾 &nbsp;Nagpur &amp; MH crops</button>
-              <button class="topic-chip" data-auto-ask="Tell me about PMFBY crop insurance, Soil Health Card and PM-KISAN schemes">🏛️ &nbsp;MSP &amp; Govt Schemes</button>
+            <div class="card"><div class="eyebrow">Quick topics</div><div class="topic-list" style="margin-top:10px">
+              <button class="topic-chip" data-auto-ask="My crop has yellow leaves, what should I do?">🐛 &nbsp;Yellow leaves</button>
+              <button class="topic-chip" data-auto-ask="How should I manage watering and rainwater drainage?">💧 &nbsp;Watering &amp; rain</button>
+              <button class="topic-chip" data-auto-ask="How do I read my soil test report and fix soil pH?">🌱 &nbsp;Soil &amp; fertilizer</button>
+              <button class="topic-chip" data-auto-ask="What is the weather in Nagpur today and can I spray?">🌦️ &nbsp;Today's weather</button>
+              <button class="topic-chip" data-auto-ask="Which crops are best for Nagpur and Vidarbha?">🌾 &nbsp;Best crops here</button>
+              <button class="topic-chip" data-auto-ask="What are the latest MSP crop prices and government schemes?">🏛️ &nbsp;Prices &amp; schemes</button>
             </div></div>
-            <div class="card"><div class="eyebrow">Custom training</div><h3>Teach the AI bot</h3><p class="small muted" style="margin:6px 0 10px">Add your own local KVK or crop notes to retrain the in-browser NLP model instantly.</p><button class="soft-btn" id="openTrainModalBtn" style="width:100%">＋ &nbsp;Add training data</button></div>
+            <div class="card"><div class="eyebrow">Add local note</div><h3>Teach the helper</h3><p class="small muted" style="margin:6px 0 10px">Add your own crop tip or local advice so the helper remembers it.</p><button class="soft-btn" id="openTrainModalBtn" style="width:100%">＋ &nbsp;Add farm tip</button></div>
           </aside>
         </div>
       </section>
@@ -211,373 +224,15 @@ $('#notNowNotifications').addEventListener('click',finishNotificationPrompt);
 $('#notifications').addEventListener('click',showNotificationPrompt);
 function showFirstUseNotificationPrompt(){let asked=false;try{asked=localStorage.getItem(NOTIFICATION_PROMPT_KEY)==='yes'}catch{}if(!asked&&(!('Notification' in window)||Notification.permission==='default'))showNotificationPrompt()}
 const AI_API_URL=''; // Optional external AI endpoint; built-in trained Agri-AI runs locally by default.
-const FS_KB_STORAGE_KEY='farmsaathi_custom_kb_v1';
-const FS_INITIAL_KB=[
-  {
-    "id": "nagpur-crops",
-    "category": "Crops",
-    "title": "Nagpur & Vidarbha Major Kharif, Rabi & GI Horticulture Crops",
-    "keywords": [
-      "nagpur",
-      "vidarbha",
-      "maharashtra",
-      "kharif",
-      "rabi",
-      "crops",
-      "black soil",
-      "orange",
-      "chilli",
-      "bhiwapur",
-      "best crop",
-      "season",
-      "sowing",
-      "pik",
-      "fasal"
-    ],
-    "answer": "Nagpur lies in the hot, sub-humid Vidarbha region of Maharashtra with shallow to deep Black soil (plus alluvial and laterite soils).\n• Kharif crops (monsoon): Soybean (major cash crop), Cotton, Paddy/Rice (eastern Vidarbha), Tur/Arhar dal (drought-resistant & improves soil fertility), Maize, Jowar, Bajra, Groundnut.\n• Rabi crops (sown Oct–Nov, mature Jan–Mar): Wheat, Chickpea (Gram), Rabi Sorghum (Jowar), Linseed, Safflower, Mustard, Onion, Garlic, Chilli.\n• GI-Tag Horticulture: Nagpur Orange (GI tag 2014; Ambiya bahar Sept–Dec, sweeter Mrig bahar Jan) and Bhiwapur Chilli.",
-    "source": "Indian Districts (Nagpur) & ICAR Maharashtra",
-    "url": "https://indiandistricts.in/statistics/maharashtra/nagpur/agriculture/"
-  },
-  {
-    "id": "maharashtra-regions",
-    "category": "Crops",
-    "title": "Maharashtra Region-Wise Crop & Soil Suitability Guide",
-    "keywords": [
-      "konkan",
-      "marathwada",
-      "western maharashtra",
-      "vidarbha",
-      "region",
-      "red soil",
-      "laterite",
-      "black soil",
-      "rainfall",
-      "drought",
-      "cropping system"
-    ],
-    "answer": "Maharashtra crop selection by agro-climatic zone:\n• Vidarbha: Cotton, Soybean, and Rice in eastern parts (deep black soil).\n• Marathwada: Cotton, Soybean, and drought-hardy pulses like Tur/Arhar.\n• Western Maharashtra: Sugarcane, Maize, and Soybean.\n• Konkan: Paddy, pulses, and vegetables (laterite, acidic coarse soil, high rainfall).\n• Recommended ICAR double cropping: Kharif Soybean followed by Rabi Sorghum (in deep soil) or Chickpea; Rice–Wheat or Rice–Chickpea.",
-    "source": "ICAR Maharashtra & Kshema Kharif Guide 2026",
-    "url": "https://icar.org.in/en/node/17272"
-  },
-  {
-    "id": "cotton-npk",
-    "category": "Soil & Fertilizer",
-    "title": "Cotton Recommended NPK Fertilizer & Application Method (PDKV Akola)",
-    "keywords": [
-      "cotton",
-      "kapus",
-      "kapas",
-      "npk",
-      "fertilizer",
-      "urea",
-      "dap",
-      "khat",
-      "dose",
-      "hybrid",
-      "rainfed",
-      "irrigated",
-      "zinc",
-      "ferrous"
-    ],
-    "answer": "Dr. PDKV Akola & ICAR recommended NPK doses for Cotton:\n• Irrigated Hybrid Cotton (pre-monsoon): 100:50:50 kg NPK/ha + 10 t/ha FYM (adding 10 kg ZnSO4/ha or 20 kg/ha ferrous sulphate further boosts yield).\n• Rainfed Hybrid Cotton: 50:25:25 kg NPK/ha (apply 50% N at sowing and 50% N at square formation).\n• Hirsutum straight varieties (60×30 cm): 50:25:0 kg NPK/ha; Arboreum: 30:15:0 kg NPK/ha.\n• Application tip: Apply basal dose at sowing (15–30 day delay cuts yield by 6.0–14.3%). Ring or spot application boosts yield 10.5–12.2% over broadcasting.",
-    "source": "Dr. PDKV Akola Cotton Research Unit & ICAR",
-    "url": "https://www.pdkv.ac.in/?page_id=4211"
-  },
-  {
-    "id": "soybean-npk",
-    "category": "Soil & Fertilizer",
-    "title": "Soybean NPK Fertilizer, Rhizobium & Flowering Management",
-    "keywords": [
-      "soybean",
-      "soyabean",
-      "npk",
-      "fertilizer",
-      "rhizobium",
-      "fym",
-      "flowering",
-      "cash crop",
-      "dose",
-      "khat"
-    ],
-    "answer": "Recommended Soybean nutrient management (PDKV / ICAR):\n• Standard RDF: 20:50:20 kg NPK/ha as basal dose along with 5 t/ha FYM and Rhizobium seed inoculation.\n• Flowering boost: ICAR trials show an additional 20 kg N/ha at the flowering stage increases seed yield.\n• Soil fit: Performs best in well-drained medium-to-deep Black soil with moderate rainfall; avoid waterlogging to prevent root rot.",
-    "source": "Dr. PDKV Akola & ICAR Crop Management",
-    "url": "https://icar.org.in/sites/default/files/2023-02/NRM-2702.pdf"
-  },
-  {
-    "id": "paddy-npk",
-    "category": "Soil & Fertilizer",
-    "title": "Paddy (Rice) Recommended NPK Doses & Nutrient Management",
-    "keywords": [
-      "paddy",
-      "rice",
-      "dhan",
-      "bhat",
-      "npk",
-      "fertilizer",
-      "hybrid rice",
-      "upland",
-      "lowland",
-      "urea",
-      "lcc"
-    ],
-    "answer": "DAC&FW NFSM & ICAR recommended NPK doses for Paddy (Rice):\n• Upland Rice: 90:60:60 kg NPK/ha.\n• Lowland & Hilly Region Rice: 100:60:60 kg NPK/ha.\n• Hybrid Rice: 120–150 kg N + 60 kg P2O5 + 60 kg K2O per hectare.\n• Nitrogen efficiency: Use a Leaf Colour Chart (LCC) for split Nitrogen top-dressing to avoid over-application and lodging.",
-    "source": "NFSM Ready Reckoner (DAC&FW) & ICAR",
-    "url": "https://nfsm.gov.in/ReadyReckoner/NFSM_Package.pdf"
-  },
-  {
-    "id": "wheat-maize-npk",
-    "category": "Soil & Fertilizer",
-    "title": "Wheat, Maize & Linseed Recommended NPK Doses (ICAR / PDKV)",
-    "keywords": [
-      "wheat",
-      "gehu",
-      "gahu",
-      "maize",
-      "makka",
-      "corn",
-      "linseed",
-      "npk",
-      "fertilizer",
-      "ssnm",
-      "rabi",
-      "borax",
-      "zinc"
-    ],
-    "answer": "ICAR & PDKV recommended NPK doses:\n• Wheat (Rabi): 120:60:30 kg NPK/ha under Site-Specific Nutrient Management (SSNM) (baseline 120:60:0 kg/ha).\n• Maize (Makka): 120:60:40 kg NPK/ha national ICAR starting point (SSNM: 120:60:30:40:5 kg/ha N:P:K:S:Zn).\n• Linseed (Rabi, PDKV Akola): 60:30:0 kg NPK/ha + foliar ZnSO4 0.5% (5 g/L) + Borax 0.3% (3 g/L).",
-    "source": "ICAR AAR & PDKV Akola Recommendations",
-    "url": "https://epubs.icar.org.in/index.php/AAR/article/view/44073"
-  },
-  {
-    "id": "chickpea-tur",
-    "category": "Crops",
-    "title": "Chickpea (Gram / Chana) & Tur (Arhar) Cultivation Tips",
-    "keywords": [
-      "chickpea",
-      "gram",
-      "chana",
-      "harbhara",
-      "tur",
-      "arhar",
-      "pigeonpea",
-      "pulses",
-      "dal",
-      "pdkv",
-      "kabuli",
-      "urea spray"
-    ],
-    "answer": "Pulse crop guidance for Maharashtra & Vidarbha:\n• Chickpea (Gram): PDKV Kabuli-5 matures synchronously in 104 days with ~2,067 kg/ha yield. In rainfed fields, foliar urea spray at flower initiation and 10 days later increases grain yield by ~20% (ICAR).\n• Tur / Arhar Dal: Drought-resistant Kharif pulse ideal for semi-arid areas; fixes atmospheric nitrogen and improves soil fertility for subsequent crops.",
-    "source": "PDKV Akola 2024-25 & ICAR Crop Management",
-    "url": "https://www.pdkv.ac.in/Circulars/Recom-2025English.pdf"
-  },
-  {
-    "id": "soil-health-card",
-    "category": "Soil & Fertilizer",
-    "title": "Soil Health Card (SHC) 12 Parameters & Fertility Thresholds",
-    "keywords": [
-      "soil",
-      "fertility",
-      "soil test",
-      "soil health card",
-      "shc",
-      "organic carbon",
-      "oc",
-      "nitrogen",
-      "phosphorus",
-      "potassium",
-      "mati",
-      "mitti",
-      "low",
-      "medium",
-      "high"
-    ],
-    "answer": "Official Soil Health Card (DAC&FW) fertility rating thresholds:\n• Organic Carbon (OC): Low < 0.50% | Medium 0.50–0.75% | High > 0.75%.\n• Available Nitrogen (N): Low < 280 kg/ha | Medium 280–560 | High > 560 (Nagpur soils commonly fall in 141–280 kg/ha, i.e., Low).\n• Available Phosphorus (P): Low < 10 kg/ha | Medium 10–25 | High > 25.\n• Available Potassium (K): Low < 120 kg/ha | Medium 120–280 | High > 280.\nBlack soils are typically rich in K, Ca, and Mg, but deficient in N, P, and Organic Carbon—incorporate FYM/vermicompost regularly.",
-    "source": "Soil Health Card (DAC&FW) & BigHaat SHC Guide",
-    "url": "https://soilhealth.dac.gov.in/"
-  },
-  {
-    "id": "soil-ph",
-    "category": "Soil & Fertilizer",
-    "title": "Soil pH Optimal Range & Acidic / Alkaline Soil Correction",
-    "keywords": [
-      "ph",
-      "acidic",
-      "alkaline",
-      "sodic",
-      "lime",
-      "gypsum",
-      "chuna",
-      "soil correction",
-      "reclamation",
-      "fertility",
-      "pressmud"
-    ],
-    "answer": "Managing Soil pH for maximum nutrient uptake (ICAR):\n• Optimal pH: 5.8–6.8 (most crops perform well between 6.5 and 7.5).\n• Acidic Soil (pH < 5.5; strongly acidic ≤ 4.5): Apply agricultural Lime based on soil test lime requirement.\n• Alkaline Soil (pH > 8.0): Apply Gypsum + organic matter/pressmud. In Indian trials, 1 t/ha gypsum reduced alkaline soil pH from 8.42 down to 7.88 and unlocked phosphorus and micronutrients.",
-    "source": "ICAR Acid Soils of India & PMC Alkaline Soil Study",
-    "url": "https://icar.org.in/sites/default/files/2026-07/Acid%20Soils%20of%20India.pdf"
-  },
-  {
-    "id": "yellow-leaves",
-    "category": "Pests & Disease",
-    "title": "Diagnosing & Treating Yellow Leaves (Nitrogen, Iron, Zinc, Waterlogging)",
-    "keywords": [
-      "yellow",
-      "yellowing",
-      "leaves",
-      "leaf",
-      "chlorosis",
-      "pila",
-      "pivle",
-      "iron",
-      "zinc",
-      "nitrogen",
-      "deficiency",
-      "ferrous",
-      "waterlogging",
-      "root rot"
-    ],
-    "answer": "Step-by-step diagnosis for Yellow Leaves (ICAR):\n1. Older/lower leaves uniformly pale yellow + stunted growth → Nitrogen deficiency: Apply split N top-dressing guided by a Leaf Colour Chart.\n2. Young/new leaves yellow between green veins (interveinal chlorosis) → Iron deficiency: Spray 1% ferrous sulphate foliar solution (2–3 sprays). Do NOT mix ferrous sulphate with zinc sulphate in soil. Annual dhaincha green manuring (40–50 days) also prevents Fe chlorosis.\n3. Patchy bronzing/stunted new leaves → Zinc deficiency: Apply 25 kg/acre zinc sulphate heptahydrate (21% Zn) or 16 kg/acre monohydrate (33% Zn) to soil at sowing/puddling.\n4. Entire low-lying patch yellowing after rain → Waterlogging & root rot: Open surface drainage channels immediately.",
-    "source": "ICAR Micronutrient Advisory & ICAR-IIGR",
-    "url": "https://icar.org.in/en/node/6335"
-  },
-  {
-    "id": "watering-drainage",
-    "category": "Weather & Irrigation",
-    "title": "Watering, Moisture Conservation & Excess Rainfall Drainage",
-    "keywords": [
-      "watering",
-      "irrigation",
-      "pani",
-      "sinchan",
-      "drainage",
-      "waterlogging",
-      "mulching",
-      "drought",
-      "moisture",
-      "dry spell",
-      "drip"
-    ],
-    "answer": "ICAR Water & Moisture Management:\n• Excess rain / waterlogging: Prolonged standing water causes root rot, fungal diseases, and nitrogen leaching. Open field drainage furrows right away.\n• Dry spells / rainfed farms: Practice in-situ moisture conservation (ridges & furrows, vegetative mulching at 4 t/ha) and grow drought-tolerant pulses like Tur/Arhar.\n• Cotton & orchards: Fertigation (50% soil + 50% drip fertigation) maximizes water and nutrient efficiency.",
-    "source": "ICAR Climate Resilient Technologies & Nagpur Agri",
-    "url": "https://icar.org.in/sites/default/files/inline-files/Crop_Management.pdf"
-  },
-  {
-    "id": "imd-weather-advisory",
-    "category": "Weather & Irrigation",
-    "title": "IMD Gramin Krishi Mausam Sewa (GKMS) Extreme Weather Protection",
-    "keywords": [
-      "imd",
-      "gkms",
-      "heatwave",
-      "frost",
-      "heavy rain",
-      "storm",
-      "hail",
-      "cyclone",
-      "agromet",
-      "weather protection",
-      "climate"
-    ],
-    "answer": "IMD Gramin Krishi Mausam Sewa (GKMS) Weather Advisories:\n• Before Heavy Rain: Postpone pesticide/fertilizer spraying and top-dressing; clear field drains; harvest mature crops early.\n• During Heatwaves: Give light, frequent evening irrigation and apply organic mulch to reduce soil temperature.\n• Frost / Cold Wave (Rabi): Light irrigation in late evening and smoke screens along field borders protect wheat, gram, and orchards from frost injury.\n• Tip: Ask me \"Weather in [Your District]\" to fetch live Open-Meteo conditions and spraying safety.",
-    "source": "India Meteorological Department (IMD GKMS)",
-    "url": "https://mausam.imd.gov.in/responsive/agromet_adv_ser_state_current.php"
-  },
-  {
-    "id": "msp-kharif-2026",
-    "category": "MSP & Schemes",
-    "title": "Minimum Support Prices (MSP) — Kharif 2026-27 & Rabi 2027-28",
-    "keywords": [
-      "msp",
-      "price",
-      "rate",
-      "bhav",
-      "quintal",
-      "market",
-      "mandi",
-      "kharif",
-      "rabi",
-      "2026",
-      "2027",
-      "soybean",
-      "cotton",
-      "paddy",
-      "wheat",
-      "tur",
-      "mustard",
-      "maize"
-    ],
-    "answer": "Official Government of India Minimum Support Prices (PIB):\n• Kharif 2026-27 (approved May 2026):\n  – Paddy (Common): ₹2,441/q | Grade A: ₹2,461/q\n  – Soybean (Yellow): ₹5,708/q (up from ₹5,328)\n  – Cotton (Medium Staple): ₹8,267/q (up from ₹7,710)\n  – Tur / Arhar: ₹8,450/q | Maize: ₹2,410/q\n  – Sesamum (Til): ₹10,346/q | Nigerseed: ₹10,052/q\n• Rabi 2027-28 (approved Sept 2026):\n  – Wheat: ₹2,610/q | Rapeseed & Mustard: ₹6,613/q\nMSP is set at ≥1.5× all-India weighted average cost of production (A2+FL).",
-    "source": "PIB India & CACP MSP Data (2026)",
-    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
-  },
-  {
-    "id": "govt-schemes",
-    "category": "MSP & Schemes",
-    "title": "Key Government Schemes: PMFBY, Soil Health Card & PM-KISAN",
-    "keywords": [
-      "scheme",
-      "yojana",
-      "pmfby",
-      "insurance",
-      "bima",
-      "pm kisan",
-      "pmkisan",
-      "soil health card",
-      "subsidy",
-      "government",
-      "sarkari"
-    ],
-    "answer": "Essential Government of India Farmer Schemes:\n• PMFBY (pmfby.gov.in): Pradhan Mantri Fasal Bima Yojana provides area-approach crop insurance covering natural calamities, unseasonal rain, pests, and post-harvest losses.\n• Soil Health Card (soilhealth.dac.gov.in): Free/subsidized 12-parameter soil testing with crop-wise fertilizer dosage recommendations (\"Swasth Dharaa, Khet Haraa\").\n• PM-KISAN (pmkisan.gov.in): Direct income support transferred to eligible farmer bank accounts by the Ministry of Agriculture & Farmers Welfare.",
-    "source": "Ministry of Agriculture & Farmers Welfare (PIB)",
-    "url": "https://pmfby.gov.in/"
-  },
-  {
-    "id": "nagpur-orange",
-    "category": "Crops",
-    "title": "Nagpur Orange (Santra) Bahar Seasons & Market Insights",
-    "keywords": [
-      "orange",
-      "santra",
-      "citrus",
-      "ambiya",
-      "mrig",
-      "bahar",
-      "horticulture",
-      "fruit",
-      "kalamna",
-      "apmc"
-    ],
-    "answer": "Nagpur Orange (GI-tagged in 2014) produces two main crops (bahars) each year:\n• Ambiya Bahar: Flowers in winter/spring, harvested Sept–Dec (slightly tangy).\n• Mrig Bahar: Flowers during monsoon, harvested in Jan (sweeter fruit).\n• Most growers choose one bahar per year to protect tree vigor. Main APMC trading hub in Nagpur is Pt. Jawaharlal Nehru Market Yard at Kalamna (~110 acres).",
-    "source": "Indian Districts Project — Nagpur Agriculture",
-    "url": "https://indiandistricts.in/statistics/maharashtra/nagpur/agriculture/"
-  },
-  {
-    "id": "biofertilizers-ipm",
-    "category": "Soil & Fertilizer",
-    "title": "Biofertilizers & Organic Soil Enrichment (ICAR)",
-    "keywords": [
-      "organic",
-      "biofertilizer",
-      "vermicompost",
-      "fym",
-      "azospirillum",
-      "psb",
-      "trichoderma",
-      "dhaincha",
-      "green manure",
-      "jaivik"
-    ],
-    "answer": "ICAR Biofertilizer & Organic Soil Health Practices:\n• Combine 50% recommended NPK with 5 t/ha FYM + crop-specific bioinoculants (Rhizobium for soybean/pulses; Azospirillum + Phosphate Solubilizing Bacteria for cereals/oilseeds).\n• Green manuring with 40–50 day old dhaincha before transplanting improves organic carbon and reduces iron chlorosis.\n• Biofertilizer zinc solubilizers can save 2–5 kg Zn/ha and boost yield 5–10%.",
-    "source": "ICAR Biofertilizers for Sustainable Crop Production",
-    "url": "https://icar.org.in/sites/default/files/2022-06/ICAR-technologies-Biofertilizers.pdf"
-  }
-];
+const FS_KB_STORAGE_KEY='farmsaathi_custom_kb_v2';
+const FS_INITIAL_KB=[{"id": "nagpur-crops", "category": "Crops", "title": "Best Crops for Nagpur & Vidarbha", "keywords": ["nagpur", "vidarbha", "maharashtra", "kharif", "rabi", "crops", "black soil", "orange", "chilli", "bhiwapur", "best crop", "season", "sowing", "pik", "fasal"], "answer": "Best crops for Nagpur & Vidarbha (mostly black soil):\n• Monsoon (Kharif): Soybean, Cotton, Rice (east Vidarbha), Tur (Arhar) dal, Maize, Jowar, and Groundnut.\n• Winter (Rabi, sow Oct–Nov, harvest Jan–Mar): Wheat, Gram (Chana), Rabi Jowar, Linseed, Mustard, Onion, Garlic, and Chilli.\n• Famous local fruits & spices: Nagpur Orange and Bhiwapur Chilli.", "source": "ICAR & Nagpur Agriculture Guide", "url": "https://indiandistricts.in/statistics/maharashtra/nagpur/agriculture/"}, {"id": "maharashtra-regions", "category": "Crops", "title": "Best Crops by Maharashtra Region", "keywords": ["konkan", "marathwada", "western maharashtra", "vidarbha", "region", "red soil", "laterite", "black soil", "rainfall", "drought", "cropping system"], "answer": "Best crops across Maharashtra:\n• Vidarbha: Cotton, Soybean, and Rice in eastern areas.\n• Marathwada: Cotton, Soybean, and Tur dal (handles less rain well).\n• Western Maharashtra: Sugarcane, Maize, and Soybean.\n• Konkan: Rice, pulses, and vegetables.\n• Good 2-crop plan: Grow Kharif Soybean first, then Rabi Jowar or Gram (Chana) in deep soil.", "source": "ICAR Maharashtra", "url": "https://icar.org.in/en/node/17272"}, {"id": "cotton-npk", "category": "Soil & Fertilizer", "title": "Cotton Fertilizer Guide (NPK)", "keywords": ["cotton", "kapus", "kapas", "npk", "fertilizer", "urea", "dap", "khat", "dose", "hybrid", "rainfed", "irrigated", "zinc", "ferrous"], "answer": "Recommended fertilizer for Cotton (per hectare):\n• Irrigated Hybrid Cotton: 100 kg N : 50 kg P : 50 kg K + 10 tonnes farmyard manure (gobar khat). Adding 10 kg zinc sulphate helps yield.\n• Rainfed Hybrid Cotton: 50 kg N : 25 kg P : 25 kg K (give half Nitrogen at sowing, half when squares form).\n• Simple tip: Give base fertilizer right at sowing—delaying by 15–30 days cuts yield. Placing fertilizer near the plant root (ring method) gives 10–12% more cotton than throwing it everywhere.", "source": "Dr. PDKV Akola", "url": "https://www.pdkv.ac.in/?page_id=4211"}, {"id": "soybean-npk", "category": "Soil & Fertilizer", "title": "Soybean Fertilizer Guide (NPK)", "keywords": ["soybean", "soyabean", "npk", "fertilizer", "rhizobium", "fym", "flowering", "cash crop", "dose", "khat"], "answer": "Recommended fertilizer for Soybean (per hectare):\n• At sowing: 20 kg N : 50 kg P : 20 kg K + 5 tonnes farmyard manure (gobar khat).\n• Coat seeds with Rhizobium powder before sowing—it helps the plant make its own nitrogen.\n• At flowering: Giving 20 kg extra Nitrogen per hectare boosts grain yield.\n• Make sure rainwater drains out—standing water rots soybean roots.", "source": "Dr. PDKV Akola & ICAR", "url": "https://icar.org.in/sites/default/files/2023-02/NRM-2702.pdf"}, {"id": "paddy-npk", "category": "Soil & Fertilizer", "title": "Paddy (Rice) Fertilizer Guide", "keywords": ["paddy", "rice", "dhan", "bhat", "npk", "fertilizer", "hybrid rice", "upland", "lowland", "urea", "lcc"], "answer": "Recommended fertilizer for Paddy / Rice (per hectare):\n• Upland Rice: 90 kg N : 60 kg P : 60 kg K.\n• Lowland Rice: 100 kg N : 60 kg P : 60 kg K.\n• Hybrid Rice: 120–150 kg N : 60 kg P : 60 kg K.\n• Tip: Give Urea (Nitrogen) in 2–3 split doses instead of all at once so the plant uses it well and does not fall over.", "source": "ICAR & NFSM Guide", "url": "https://nfsm.gov.in/ReadyReckoner/NFSM_Package.pdf"}, {"id": "wheat-maize-npk", "category": "Soil & Fertilizer", "title": "Wheat, Maize & Linseed Fertilizer Guide", "keywords": ["wheat", "gehu", "gahu", "maize", "makka", "corn", "linseed", "npk", "fertilizer", "ssnm", "rabi", "borax", "zinc"], "answer": "Recommended fertilizer doses (per hectare):\n• Wheat (Rabi): 120 kg N : 60 kg P : 30 kg K (split Urea at sowing and first watering).\n• Maize (Makka): 120 kg N : 60 kg P : 40 kg K.\n• Linseed (Rabi): 60 kg N : 30 kg P : 0 kg K, plus light spray of Zinc (5 g per liter water) and Borax (3 g per liter water).", "source": "ICAR & Dr. PDKV Akola", "url": "https://epubs.icar.org.in/index.php/AAR/article/view/44073"}, {"id": "chickpea-tur", "category": "Crops", "title": "Gram (Chana) & Tur (Arhar) Tips", "keywords": ["chickpea", "gram", "chana", "harbhara", "tur", "arhar", "pigeonpea", "pulses", "dal", "pdkv", "kabuli", "urea spray"], "answer": "Helpful tips for Gram (Chana) & Tur dal:\n• Gram (Chana): PDKV Kabuli-5 is ready in about 104 days (good yield ~20 quintals/ha). In dry/rainfed fields, a light urea spray when flowers start and again 10 days later can boost yield by ~20%.\n• Tur (Arhar) dal: Handles low rain very well and naturally makes your soil richer for the next crop.", "source": "Dr. PDKV Akola & ICAR", "url": "https://www.pdkv.ac.in/Circulars/Recom-2025English.pdf"}, {"id": "soil-health-card", "category": "Soil & Fertilizer", "title": "How to Read Your Soil Test Report", "keywords": ["soil", "fertility", "soil test", "soil health card", "shc", "organic carbon", "oc", "nitrogen", "phosphorus", "potassium", "mati", "mitti", "low", "medium", "high"], "answer": "Simple way to read your Soil Health Card:\n• Organic Carbon (soil life): Below 0.50% is Low | 0.50–0.75% is Good.\n• Nitrogen (N): Below 280 kg/ha is Low | 280–560 is Good (Nagpur soils are often Low).\n• Phosphorus (P): Below 10 kg/ha is Low | 10–25 is Good.\n• Potassium (K): Below 120 kg/ha is Low | 120–280 is Good.\n• Tip: Black soil usually has plenty of Potash (K), but needs more gobar khat (FYM), Nitrogen, and Phosphorus.", "source": "Soil Health Card (Govt. of India)", "url": "https://soilhealth.dac.gov.in/"}, {"id": "soil-ph", "category": "Soil & Fertilizer", "title": "Soil pH — How to Fix Acidic or Alkaline Soil", "keywords": ["ph", "acidic", "alkaline", "sodic", "lime", "gypsum", "chuna", "soil correction", "reclamation", "fertility", "pressmud"], "answer": "Simple Soil pH Guide:\n• Best pH for most crops: 6.0 to 7.5 (plants absorb fertilizer easily here).\n• Too low / Acidic (pH under 5.5): Mix agricultural Lime (chuna) into the soil as per your soil test.\n• Too high / Alkaline (pH over 8.0): Mix Gypsum (about 1 tonne/ha lowered pH from 8.4 to 7.9 in trials) + gobar khat / compost. This unlocks hidden nutrients in the soil.", "source": "ICAR Soil Health Guide", "url": "https://icar.org.in/sites/default/files/2026-07/Acid%20Soils%20of%20India.pdf"}, {"id": "yellow-leaves", "category": "Pests & Disease", "title": "Why Leaves Turn Yellow & Easy Fixes", "keywords": ["yellow", "yellowing", "leaves", "leaf", "chlorosis", "pila", "pivle", "iron", "zinc", "nitrogen", "deficiency", "ferrous", "waterlogging", "root rot"], "answer": "Check WHICH leaves are yellow first:\n1. Older/bottom leaves are pale yellow → Plant needs Nitrogen: Give a light split dose of Urea.\n2. New/top leaves are yellow with green lines (veins) → Plant needs Iron: Spray 1% ferrous sulphate (10 grams per 1 liter of water), 2–3 times. Do not mix it with zinc in soil.\n3. Stunted new leaves with brown patches → Plant needs Zinc: Mix zinc sulphate into soil before sowing (16–25 kg per acre depending on grade).\n4. Whole low patch turned yellow after rain → Standing water: Dig small drains right away so roots can breathe.", "source": "ICAR Crop Care Guide", "url": "https://icar.org.in/en/node/6335"}, {"id": "watering-drainage", "category": "Weather & Irrigation", "title": "Watering & Rainwater Drainage Tips", "keywords": ["watering", "irrigation", "pani", "sinchan", "drainage", "waterlogging", "mulching", "drought", "moisture", "dry spell", "drip"], "answer": "Simple Watering & Drainage Tips:\n• Too much rain: Never let water stand in the field—it rots roots and washes away fertilizer. Open small water drains early.\n• Dry spell / less rain: Cover soil between rows with dry crop mulch to hold moisture longer.\n• Drip watering: Giving half fertilizer in soil and half through drip saves both water and fertilizer.", "source": "ICAR Water Management", "url": "https://icar.org.in/sites/default/files/inline-files/Crop_Management.pdf"}, {"id": "imd-weather-advisory", "category": "Weather & Irrigation", "title": "Protecting Crops in Bad Weather", "keywords": ["imd", "gkms", "heatwave", "frost", "heavy rain", "storm", "hail", "cyclone", "agromet", "weather protection", "climate"], "answer": "Simple Weather Safety for Crops:\n• Before heavy rain: Stop spraying medicine or urea, clear field drains, and harvest ready crops early.\n• Very hot days (heatwave): Give light watering in the evening and use mulch to keep roots cool.\n• Very cold nights (frost): Light evening watering protects winter wheat, gram, and fruit trees from cold damage.\n• Tip: Type \"Weather in Nagpur\" (or your town name) to check today's live weather and spraying safety.", "source": "IMD Weather Advisory", "url": "https://mausam.imd.gov.in/responsive/agromet_adv_ser_state_current.php"}, {"id": "msp-kharif-2026", "category": "MSP & Schemes", "title": "Government Crop Prices (MSP 2026-27)", "keywords": ["msp", "price", "rate", "bhav", "quintal", "market", "mandi", "kharif", "rabi", "2026", "2027", "soybean", "cotton", "paddy", "wheat", "tur", "mustard", "maize"], "answer": "Official Government Support Prices (MSP per quintal):\n• Kharif 2026-27:\n  – Paddy (Dhan): ₹2,441 (Common) | ₹2,461 (Grade A)\n  – Soybean (Yellow): ₹5,708\n  – Cotton (Medium): ₹8,267\n  – Tur / Arhar dal: ₹8,450\n  – Maize (Makka): ₹2,410\n  – Sesamum (Til): ₹10,346\n• Rabi 2027-28:\n  – Wheat (Gehu): ₹2,610\n  – Mustard (Sarso): ₹6,613", "source": "Govt. of India (PIB MSP)", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"}, {"id": "govt-schemes", "category": "MSP & Schemes", "title": "Helpful Government Schemes for Farmers", "keywords": ["scheme", "yojana", "pmfby", "insurance", "bima", "pm kisan", "pmkisan", "soil health card", "subsidy", "government", "sarkari"], "answer": "3 Important Government Schemes for Farmers:\n• PMFBY Crop Insurance (pmfby.gov.in): Protects your crop against heavy rain, drought, hail, and pests.\n• Soil Health Card (soilhealth.dac.gov.in): Get your soil tested for 12 nutrients and get a crop-wise fertilizer chart.\n• PM-KISAN (pmkisan.gov.in): Direct financial support sent straight to eligible farmers' bank accounts.", "source": "Ministry of Agriculture (Govt. of India)", "url": "https://pmfby.gov.in/"}, {"id": "nagpur-orange", "category": "Crops", "title": "Nagpur Orange (Santra) Seasons", "keywords": ["orange", "santra", "citrus", "ambiya", "mrig", "bahar", "horticulture", "fruit", "kalamna", "apmc"], "answer": "Nagpur Orange (Santra) has two harvest seasons:\n• Ambiya Bahar: Ready Sept to Dec (slightly tangy taste).\n• Mrig Bahar: Ready in January (sweeter taste).\n• Tip: Most farmers take only one crop per year so the orange trees stay strong and healthy. Main Nagpur mandi is Kalamna APMC Market Yard.", "source": "Nagpur Agriculture Guide", "url": "https://indiandistricts.in/statistics/maharashtra/nagpur/agriculture/"}, {"id": "biofertilizers-ipm", "category": "Soil & Fertilizer", "title": "Organic & Natural Soil Boosters", "keywords": ["organic", "biofertilizer", "vermicompost", "fym", "azospirillum", "psb", "trichoderma", "dhaincha", "green manure", "jaivik"], "answer": "Easy ways to make your soil naturally richer:\n• Mix 5 tonnes of gobar khat (FYM) or vermicompost per hectare with half chemical fertilizer + bio-fertilizers (Rhizobium for soybean/pulses, PSB for other crops).\n• Grow Dhaincha (green manure) for 40–50 days and plough it into the soil before planting—it boosts soil strength and prevents yellow leaves.", "source": "ICAR Organic Farming Guide", "url": "https://icar.org.in/sites/default/files/2022-06/ICAR-technologies-Biofertilizers.pdf"}];
 let fsKnowledgeBase=[];
 try{const savedKb=localStorage.getItem(FS_KB_STORAGE_KEY);fsKnowledgeBase=savedKb?JSON.parse(savedKb):[...FS_INITIAL_KB]}catch{fsKnowledgeBase=[...FS_INITIAL_KB]}
 const FS_SYNONYMS={kapus:'cotton',kapas:'cotton',soyabean:'soybean',dhan:'paddy',bhat:'paddy',gehu:'wheat',gahu:'wheat',chana:'chickpea',harbhara:'chickpea',arhar:'tur',makka:'maize',santra:'orange',mirchi:'chilli',khat:'fertilizer',khad:'fertilizer',mati:'soil',mitti:'soil',mausam:'weather',havaman:'weather',barish:'rain',paus:'rain',pani:'watering',sinchan:'irrigation',pila:'yellow',pivle:'yellow',bhav:'msp',rate:'msp',mandi:'msp',bima:'pmfby',yojana:'scheme',chuna:'lime'};
 const FS_STOPWORDS=new Set(['the','is','at','which','on','and','a','an','in','to','for','of','with','my','me','i','can','how','what','when','where','tell','give','about','are','do','does','should','best','good','crop','farm','farming','please','help']);
 let fsTfidfModel=null;
 function fsTokenize(text){const raw=String(text||'').toLowerCase().replace(/[^a-z0-9\s.]/g,' ').split(/\s+/).filter(Boolean);const out=[];for(const t of raw){if(t.length<2||FS_STOPWORDS.has(t))continue;const m=FS_SYNONYMS[t]||t;out.push(m);if(m.endsWith('s')&&m.length>4)out.push(m.slice(0,-1))}return out}
-function fsTrainModel(docs){const df={},vecs=[],N=docs.length;for(const doc of docs){const txt=`${doc.title} ${doc.title} ${doc.category} ${(doc.keywords||[]).join(' ')} ${(doc.keywords||[]).join(' ')} ${doc.answer}`;const toks=fsTokenize(txt),tf={},seen=new Set();for(const t of toks){tf[t]=(tf[t]||0)+1;if(!seen.has(t)){df[t]=(df[t]||0)+1;seen.add(t)}}vecs.push({doc,tf,total:toks.length||1})}const idf={};for(const k of Object.keys(df))idf[k]=Math.log((N+1)/(df[k]+1))+1;const normed=vecs.map(({doc,tf,total})=>{const vec={};let s=0;for(const [k,c] of Object.entries(tf)){const w=(c/total)*(idf[k]||1);vec[k]=w;s+=w*w}return {doc,vec,norm:Math.sqrt(s)||1}});fsTfidfModel={idf,docs:normed,vocabSize:Object.keys(idf).length};const b=$('#assistantVocabBadge');if(b)b.textContent=`${docs.length} docs · ${fsTfidfModel.vocabSize} terms`;const st=$('#assistantConnectionStatus');if(st&&!AI_API_URL)st.textContent=`Trained NLP Engine (${docs.length} docs) + Live Open-Meteo`}
+function fsTrainModel(docs){const df={},vecs=[],N=docs.length;for(const doc of docs){const txt=`${doc.title} ${doc.title} ${doc.category} ${(doc.keywords||[]).join(' ')} ${(doc.keywords||[]).join(' ')} ${doc.answer}`;const toks=fsTokenize(txt),tf={},seen=new Set();for(const t of toks){tf[t]=(tf[t]||0)+1;if(!seen.has(t)){df[t]=(df[t]||0)+1;seen.add(t)}}vecs.push({doc,tf,total:toks.length||1})}const idf={};for(const k of Object.keys(df))idf[k]=Math.log((N+1)/(df[k]+1))+1;const normed=vecs.map(({doc,tf,total})=>{const vec={};let s=0;for(const [k,c] of Object.entries(tf)){const w=(c/total)*(idf[k]||1);vec[k]=w;s+=w*w}return {doc,vec,norm:Math.sqrt(s)||1}});fsTfidfModel={idf,docs:normed,vocabSize:Object.keys(idf).length};const b=$('#assistantVocabBadge');if(b)b.textContent=`${docs.length} topics`;const st=$('#assistantConnectionStatus');if(st&&!AI_API_URL)st.textContent='Simple crop, soil & live weather advice'}
 function fsQueryModel(q,topK=2){if(!fsTfidfModel)fsTrainModel(fsKnowledgeBase);const toks=fsTokenize(q);if(!toks.length)return [];const qtf={},qvec={};let qs=0;for(const t of toks)qtf[t]=(qtf[t]||0)+1;for(const [k,c] of Object.entries(qtf)){const w=(c/toks.length)*(fsTfidfModel.idf[k]||1);qvec[k]=w;qs+=w*w}const qn=Math.sqrt(qs)||1;return fsTfidfModel.docs.map(item=>{let dot=0;for(const [k,qw] of Object.entries(qvec))if(item.vec[k])dot+=qw*item.vec[k];return {doc:item.doc,score:dot/(qn*item.norm)}}).sort((a,b)=>b.score-a.score).slice(0,topK).filter(x=>x.score>0.04)}
 async function fsFetchWeatherReply(city){
   const clean=(city||'Nagpur').trim();
@@ -587,7 +242,7 @@ async function fsFetchWeatherReply(city){
   const fc=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=precipitation_probability_max,precipitation_sum&timezone=auto&forecast_days=1`).then(r=>r.json());
   const c=fc.current||{},rprob=(fc.daily?.precipitation_probability_max||[0])[0],rmm=(fc.daily?.precipitation_sum||[0])[0];
   const [cond]=weatherDescription(c.weather_code);
-  const spray=(rprob>=50||rmm>=5)?'Avoid spraying today (rain risk)':(c.wind_speed_10m>15?'Caution: high wind — avoid fine sprays':'Favorable for spraying (early morning/late afternoon)');
+  const spray=(rprob>=50||rmm>=5)?'Do NOT spray today (rain is likely)':(c.wind_speed_10m>15?'Windy — wait before spraying':'Safe to spray (best in morning or evening)');
   const tips=[];
   if(rprob>=50||rmm>=5)tips.push('Postpone foliar sprays and keep field drainage furrows clear.');
   else if(c.wind_speed_10m>15)tips.push('Wait for wind to drop below 12 km/h to prevent spray drift.');
@@ -595,7 +250,7 @@ async function fsFetchWeatherReply(city){
   if(c.temperature_2m>=38)tips.push('High heat — give light evening irrigation and apply organic mulch.');
   else if(c.temperature_2m<=10)tips.push('Cold conditions — light evening irrigation protects Rabi crops from frost.');
   if(c.relative_humidity_2m>=80)tips.push('High humidity (>80%) raises fungal blight risk — inspect lower leaves.');
-  return {text:`Live Weather for ${loc.name}${loc.admin1?', '+loc.admin1:''} (Open-Meteo):\n• Now: ${c.temperature_2m}°C, ${cond} | Humidity: ${c.relative_humidity_2m}% | Wind: ${c.wind_speed_10m} km/h\n• Rain Risk Today: ${rprob}% (${rmm} mm)\n• Spraying Status: ${spray}\n\nAgromet Advisory:\n• ${tips.join('\n• ')}`,meta:'Open-Meteo Live API + IMD GKMS Rules'};
+  return {text:`Today's Weather in ${loc.name}:\n• Temperature: ${Math.round(c.temperature_2m)}°C (${cond})\n• Rain chance: ${rprob}% | Wind: ${Math.round(c.wind_speed_10m)} km/h\n• Spraying: ${spray}\n\nSimple advice:\n• ${tips.join('\n• ')}`,meta:'Live Weather (Open-Meteo)'};
 }
 function fsExtractCity(q){
   const m=q.match(/\b(?:in|for|at|of)\s+([A-Za-z][A-Za-z\s]{2,22}?)(?:\s+(?:today|tomorrow|weather|forecast|rain|spray|district|now)|\?|$|,)/i);
@@ -610,10 +265,10 @@ function fsSoilDiagnosisReply(ph,n,oc){
   if(ph<5.5)phNote='Acidic (<5.5) — apply agricultural Lime based on soil test lime requirement.';
   else if(ph>8.0)phNote='Alkaline (>8.0) — apply Gypsum (~1 t/ha lowered pH from 8.42 to 7.88 in Indian trials) + FYM/pressmud to unlock P, Fe, and Zn.';
   else if(ph>7.5)phNote='Slightly alkaline (common in Vidarbha black soil) — add FYM/vermicompost and monitor young leaves for iron chlorosis.';
-  return {text:`Soil Health Card Diagnosis (pH ${ph}, N ${n} kg/ha, OC ${oc}%):\n• pH Status: ${phNote}\n• Nitrogen: ${nR} (Low <280, Medium 280–560 kg/ha)\n• Organic Carbon: ${ocR} (Low <0.50%, Medium 0.50–0.75%)\n• Next Step: ${nR==='Low'||ocR==='Low'?'Incorporate 5–10 t/ha FYM or dhaincha green manure and apply crop-specific NPK in split doses (Cotton irrigated 100:50:50, Soybean 20:50:20, Wheat 120:60:30 kg/ha).':'Maintain balanced Soil Health Card doses.'}`,meta:'Soil Health Card (DAC&FW) + PDKV/ICAR'};
+  return {text:`Simple Soil Check (pH ${ph}, Nitrogen ${n}, Organic Carbon ${oc}%):\n• Soil pH: ${ph<5.5?'Too acidic — mix agricultural lime (chuna).':ph>8.0?'Too alkaline — mix Gypsum (~1 tonne/ha) + gobar khat to help plants absorb fertilizer.':ph>7.5?'Slightly high (common in black soil) — add gobar khat / compost.':'Good range (6.0–7.5) for most crops.'}\n• Nitrogen: ${nR} | Soil strength (OC): ${ocR}\n• What to do: ${nR==='Low'||ocR==='Low'?'Add 5–10 tonnes of gobar khat (FYM) per hectare and give fertilizer in 2–3 split doses.':'Your soil nutrients look balanced—continue normal fertilizer doses.'}`,meta:'Soil Health Card Guide'};
 }
 const chatHistory=[];
-function updateAssistantMode(){const live=Boolean(AI_API_URL);$('#assistantModeLabel').textContent=live?'● Live AI API Connected':'● Trained Agri-AI · Live';$('#assistantConnectionStatus').textContent=live?'Live AI service configured':`Trained NLP Engine (${fsKnowledgeBase.length} docs) + Live Open-Meteo`;$('#aiDataNote').textContent=live?'Questions and recent chat are sent to the configured AI service.':'Trained on ICAR, Dr. PDKV Akola, Soil Health Card, PIB MSP & IMD GKMS data + live Open-Meteo weather.'}
+function updateAssistantMode(){const live=Boolean(AI_API_URL);$('#assistantModeLabel').textContent=live?'● Live AI Connected':'● Ready to help';$('#assistantConnectionStatus').textContent=live?'Live AI connected':'Simple crop, soil & live weather advice';}
 function addMessage(text,type,meta=''){const box=$('#messages');const d=document.createElement('div');d.className='message '+type;d.innerHTML=esc(text).replace(/\n/g,'<br>')+(type==='bot'?`<small>${esc(meta||'Trained Agri-AI · ICAR / PDKV / Open-Meteo')}</small>`:'');box.append(d);box.scrollTop=box.scrollHeight;return d}
 async function trainedAgriReply(text){
   const q=text.toLowerCase();
@@ -634,14 +289,14 @@ async function trainedAgriReply(text){
     const top=hits[0],conf=Math.min(97,Math.max(62,Math.round(top.score*165)));
     let ans=top.doc.answer;
     if(hits.length>1&&hits[1].score>0.22&&hits[1].doc.id!==top.doc.id)ans+=`\n\nRelated (${hits[1].doc.title}):\n`+hits[1].doc.answer.split('\n').slice(0,2).join('\n');
-    return {text:ans,meta:`Source: ${top.doc.source} · Match ${conf}%`};
+    return {text:ans,meta:`Source: ${top.doc.source}`};
   }
-  return {text:'I do not have an exact trained record for that yet. Try asking about:\n• Nagpur & Maharashtra Kharif/Rabi crops\n• NPK fertilizer doses (Cotton, Soybean, Paddy, Wheat, Maize, Linseed)\n• Live weather & spraying safety (e.g., "Weather in Nagpur")\n• Soil fertility & pH (e.g., "Soil pH 8.4, N 180")\n• Yellow leaves diagnosis or MSP 2026-27 prices\n\nTip: Click "Add training data" on the right to teach me new local topics!',meta:'FarmSaathi AI Router'};
+  return {text:'I am not sure about that yet. Try asking something simple like:\n• "Best crops for Nagpur"\n• "Cotton or Soybean fertilizer"\n• "Weather in Nagpur today"\n• "My soil pH is 8.4"\n• "Why are leaves turning yellow?"\n• "MSP crop prices"',meta:'FarmSaathi Helper'};
 }
 async function send(){
   const input=$('#chatInput'),sendButton=$('#sendMessage'),text=input.value.trim();if(!text||sendButton.disabled)return;
   addMessage(text,'user');input.value='';resizeChatInput();chatHistory.push({role:'user',content:text});sendButton.disabled=true;
-  const bubble=addMessage(AI_API_URL?'Connecting to FarmSaathi…':'Analyzing with trained Agri-AI…','bot','Working…');
+  const bubble=addMessage('Checking…','bot','Please wait');
   try{
     let replyObj;
     if(AI_API_URL){
