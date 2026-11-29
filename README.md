@@ -1,40 +1,35 @@
-# FarmSaathi AI Chatbot — Drop-In Integration Kit
+# FarmSaathi Backend Starter Kit (Free-Tier Ready)
 
-Add a live, trained agricultural AI chatbot to **`amittidke44/farm-saathi-prototype`** (GitHub Pages) with zero backend servers and zero API keys.
+Connects your static GitHub Pages app (`amittidke44.github.io/farm-saathi-prototype`) to:
+1. **Live Gemini AI + Leaf Photo Disease Screening** (`POST /api/chat`) in all 9 Indian languages.
+2. **Live APMC Mandi Prices** (`GET /api/mandi?state=Maharashtra&district=Nagpur`) via `data.gov.in` (Agmarknet).
+3. **Supabase Database Schema** (`supabase-schema.sql`) for real farmer accounts, shared community posts, soil records, and profit diary.
 
-## What's Included
-- **`farmsaathi-chatbot-widget.js`** — Self-contained drop-in script with an in-browser TF-IDF NLP engine trained on 16 verified ICAR, Dr. PDKV Akola, Soil Health Card, PIB MSP (2026-27 / 2027-28), and IMD GKMS documents, plus live **Open-Meteo** weather & spraying advisories.
-- **`agri-knowledge-base.json`** — The structured training dataset with source attribution URLs.
+## 5-Minute Free Deployment (Render or Vercel)
 
-## Option 1: Add Floating Chatbot Widget (1-Line Embed)
-1. Copy `farmsaathi-chatbot-widget.js` into the root folder of your `farm-saathi-prototype` repository.
-2. Add this before `</body>` in `index.html`:
-```html
-<script src="./farmsaathi-chatbot-widget.js"></script>
-<script>
-  FarmSaathiBot.init({ defaultDistrict: 'Nagpur' });
-</script>
+### Step 1: Push this folder to a new GitHub repo
+Create a new repo (e.g., `farmsaathi-backend`) and upload all files from this ZIP (`package.json`, `server.js`, `vercel.json`, `.env.example`, `supabase-schema.sql`).
+
+### Step 2: Deploy Free on Render.com (or Vercel.com)
+- **On Render:** Click **New → Web Service** → connect `farmsaathi-backend` → Build Command: `npm install` → Start Command: `npm start`.
+- **On Vercel:** Click **Add New Project** → import `farmsaathi-backend` → Deploy (uses `vercel.json` automatically).
+
+### Step 3: Add Environment Variables in Render / Vercel Dashboard
+- `GEMINI_API_KEY` — Free key from [Google AI Studio](https://aistudio.google.com/apikey)
+- `ALLOWED_ORIGIN` — `https://amittidke44.github.io`
+- `DATA_GOV_API_KEY` *(optional)* — Free key from [data.gov.in](https://data.gov.in) for live APMC mandi prices
+
+### Step 4: Connect Your `index.html` (1 Line!)
+Open `index.html` in `amittidke44/farm-saathi-prototype`, find:
+```js
+const AI_API_URL='';
 ```
-3. Commit and push to GitHub Pages.
-
-## Option 2: Replace the "Ask AI assistant" Placeholder Tab
-Mount the chatbot directly inside your existing assistant container:
-```html
-<div id="farmsaathi-ai-root" style="height: 640px;"></div>
-<script src="./farmsaathi-chatbot-widget.js"></script>
-<script>
-  FarmSaathiBot.mount('#farmsaathi-ai-root', { defaultDistrict: 'Nagpur' });
-</script>
+Replace it with your deployed backend URL:
+```js
+const AI_API_URL='https://your-backend-url.onrender.com/api/chat';
 ```
+Commit to `main` — your app now uses live Gemini AI whenever online and automatically falls back to the built-in offline helper when farmers lose signal in the field!
 
-## Retrain Programmatically
-```javascript
-FarmSaathiBot.addTrainingDoc({
-  id: 'custom-1',
-  category: 'Crops',
-  title: 'Local KVK Advisory',
-  keywords: ['chilli', 'bhiwapur', 'thrips'],
-  answer: 'Your verified local KVK advisory text...',
-  source: 'KVK Nagpur'
-});
-```
+### Step 5 (Optional): Set Up Shared Community & Cloud Records on Supabase
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor → New query**, paste the contents of `supabase-schema.sql`, and click **Run**.
