@@ -596,7 +596,7 @@ function fsPopulateVoiceList(){
   const sel=$('#voiceSelect');
   if(!sel||!('speechSynthesis' in window))return;
   const voices=window.speechSynthesis.getVoices()||[];
-  const effLang=overrideLang||profile.language||'English';const langCode=effLang==='Hinglish'?'en-IN':(FS_SPEECH_LOCALE[effLang]||'en-IN');
+  const langCode=FS_SPEECH_LOCALE[profile.language]||'en-IN';
   const prefix=langCode.split('-')[0].toLowerCase();
   const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(prefix)||v.lang.toLowerCase().startsWith('en-in')||v.lang.toLowerCase().startsWith('en'));
   const list=matching.length?matching:voices;
@@ -625,7 +625,7 @@ function fsSpeakText(text,btn,overrideLang){
   const clean=String(text||'').replace(/[•*🌱🌾🐛💧🌦️🏛️💸₹]/g,m=>m==='₹'?'rupees ':' ').replace(/\s+/g,' ').trim();
   if(!clean)return;
   const chunks=clean.match(/[^.!?\n।]+[.!?\n।]*/g)||[clean];
-  const langCode=FS_SPEECH_LOCALE[profile.language]||'en-IN';
+  const effLang=overrideLang||profile.language||'English';const langCode=effLang==='Hinglish'?'en-IN':(FS_SPEECH_LOCALE[effLang]||'en-IN');
   const chosenVoice=fsPickBestVoice(langCode);
   if(btn){btn.dataset.playing='1';btn.dataset.wasPlaying='1';btn.textContent='⏹ Stop'}
   chunks.forEach((part,idx)=>{
