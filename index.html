@@ -130,7 +130,7 @@ body.logged-out .bottom-nav,body.logged-out .sidebar,body.logged-out .sidebar-ba
         <div class="chat-layout">
           <div class="card chatbox"><div class="chat-head"><div class="bot-avatar">🌿</div><div><h2>FarmSaathi helper</h2><div class="online" id="assistantConnectionStatus">Simple crop, soil &amp; live weather advice</div></div><span class="pill" id="assistantVocabBadge" style="margin-left:auto">Ready</span></div>
             <div class="messages" id="messages"><div class="message bot">Namaste! I am your FarmSaathi helper. Ask me in simple words about crops, fertilizer, soil test, yellow leaves, mandi MSP prices, or today's weather.<small>FarmSaathi Helper</small></div><div class="suggestions"><button class="suggestion" data-auto-ask="My crop has yellow leaves, what should I do?">Yellow leaves?</button><button class="suggestion" data-auto-ask="What is the weather in Nagpur today and can I spray?">Today's weather</button><button class="suggestion" data-auto-ask="My soil pH is 8.4 and nitrogen is 180. What should I do?">Soil test help</button><button class="suggestion" data-auto-ask="How much fertilizer for cotton and soybean?">Fertilizer guide</button><button class="suggestion" data-auto-ask="What are the latest MSP crop prices?">Crop prices (MSP)</button></div></div>
-            <div class="chat-compose"><button class="attach-btn" id="attachPhoto" title="Take or choose a photo" aria-label="Take or choose a photo">＋</button><input type="file" id="photoInput" accept="image/*" capture="environment" hidden><button type="button" class="mic-btn" id="voiceMicBtn" title="Speak your question" aria-label="Speak your question">🎙️</button><textarea id="chatInput" placeholder="Ask a simple farming question…" rows="1"></textarea><button class="send-btn" id="sendMessage" aria-label="Send">➤</button></div>
+            <div id="voiceStatusBar" class="small" style="display:none;padding:6px 14px;background:var(--green-pale);color:var(--green-dark);font-weight:600;border-top:1px solid var(--line)"></div><div class="chat-compose"><button class="attach-btn" id="attachPhoto" title="Take or choose a photo" aria-label="Take or choose a photo">＋</button><input type="file" id="photoInput" accept="image/*" capture="environment" hidden><button type="button" class="mic-btn" id="voiceMicBtn" title="Speak your question" aria-label="Speak your question">🎙️</button><textarea id="chatInput" placeholder="Ask a simple farming question…" rows="1"></textarea><button class="send-btn" id="sendMessage" aria-label="Send">➤</button></div>
           </div>
           <aside class="chat-aside">
             <div class="card"><div class="eyebrow">Quick topics</div><div class="topic-list" style="margin-top:10px">
@@ -235,7 +235,7 @@ body.logged-out .bottom-nav,body.logged-out .sidebar,body.logged-out .sidebar-ba
       <section class="page" id="page-settings">
         <div class="page-head"><div><div class="eyebrow">Your account</div><h1>Profile and settings</h1><p>Manage demo profile details and app preferences.</p></div><span class="demo-tag">Prototype settings</span></div>
         <div class="records-grid"><div class="stack"><div class="card"><div class="card-title"><div><h2>Farmer profile</h2><p>Your demo details</p></div><button class="secondary" data-action="edit-profile">Edit details</button></div><div style="display:flex;align-items:center;gap:13px;margin-bottom:16px"><div class="avatar profile-avatar" style="width:48px;height:48px;font-size:17px">AT</div><div><strong class="profile-name-text" style="font-size:15px">Amit Tidke</strong><div class="small muted">Farmer profile · demo</div></div></div><div class="table-list"><div class="record-row"><div><strong>Phone</strong></div><div class="record-value profile-phone-text">Not added</div></div><div class="record-row"><div><strong>General location</strong></div><div class="record-value profile-location-text">Nagpur region (sample)</div></div><div class="record-row"><div><strong>Main crops</strong></div><div class="record-value profile-crops-text">Not added</div></div><div class="record-row"><div><strong>Preferred language</strong></div><div class="record-value profile-language-text">English</div></div></div><p class="small muted" style="margin:13px 0 0">These are example details for the prototype. No account service is connected.</p></div>
-          <div class="card"><div class="card-title"><div><h2>Preferences</h2><p>Choose how the app looks and the language you prefer.</p></div><span class="tile-icon" style="margin:0">⚙️</span></div><div class="field"><label for="settingsLanguage">App language</label><select id="settingsLanguage"><option value="English">English</option><option value="Hindi">हिन्दी · Hindi</option><option value="Marathi">मराठी · Marathi</option><option value="Tamil">தமிழ் · Tamil</option><option value="Telugu">తెలుగు · Telugu</option><option value="Gujarati">ગુજરાતી · Gujarati</option><option value="Punjabi">ਪੰਜਾਬੀ · Punjabi</option><option value="Bengali">বাংলা · Bengali</option><option value="Kannada">ಕನ್ನಡ · Kannada</option></select><div class="small muted" id="langSavedHint">App screens and AI farm helper switch immediately to your chosen language.</div></div><div class="record-row" style="align-items:center"><div><strong>Theme</strong><span>Switch between light and dark appearance</span></div><button class="secondary" id="themeToggle">🌙 &nbsp;Use dark theme</button></div><div class="warning-note">Profile and farm notes use this browser’s local storage. Browsers do not show a separate storage permission prompt; use “Delete demo account” to clear saved demo data.</div></div></div>
+          <div class="card"><div class="card-title"><div><h2>Preferences</h2><p>Choose how the app looks and the language you prefer.</p></div><span class="tile-icon" style="margin:0">⚙️</span></div><div class="field"><label for="settingsLanguage">App language</label><select id="settingsLanguage"><option value="English">English</option><option value="Hindi">हिन्दी · Hindi</option><option value="Marathi">मराठी · Marathi</option><option value="Tamil">தமிழ் · Tamil</option><option value="Telugu">తెలుగు · Telugu</option><option value="Gujarati">ગુજરાતી · Gujarati</option><option value="Punjabi">ਪੰਜਾਬੀ · Punjabi</option><option value="Bengali">বাংলা · Bengali</option><option value="Kannada">ಕನ್ನಡ · Kannada</option></select><div class="small muted" id="langSavedHint">App screens and AI farm helper switch immediately to your chosen language.</div></div><div class="field" style="margin-top:10px"><label for="voiceSelect">AI Voice (picks best natural voice automatically)</label><select id="voiceSelect"><option value="auto">Auto · Best Natural Voice</option></select></div><div class="record-row" style="align-items:center"><div><strong>Auto-speak AI replies</strong><span>Read answers aloud automatically</span></div><button type="button" class="secondary" id="autoSpeakToggle">🔇 &nbsp;Off</button></div><div class="record-row" style="align-items:center"><div><strong>Theme</strong><span>Switch between light and dark appearance</span></div><button class="secondary" id="themeToggle">🌙 &nbsp;Use dark theme</button></div><div class="warning-note">Profile and farm notes use this browser’s local storage. Browsers do not show a separate storage permission prompt; use “Delete demo account” to clear saved demo data.</div></div></div>
           <div class="stack"><div class="card"><div class="card-title"><div><h2>Privacy and account</h2><p>Review information and account actions.</p></div></div><div class="topic-list"><button class="topic-chip" data-action="privacy-policy">🔒 &nbsp;Privacy policy</button><button class="topic-chip" data-action="terms">📄 &nbsp;Terms and conditions</button><button class="topic-chip" data-action="delete-account" style="color:#9a4540">🗑 &nbsp;Delete account</button><button class="topic-chip" data-action="logout">↪ &nbsp;Log out</button></div></div><div class="card"><div class="eyebrow">App information</div><div class="record-row" style="margin-top:8px"><div><strong>FarmSaathi</strong><span>Digital agriculture app prototype</span></div><div class="record-value">Version 0.1.0</div></div><p class="small muted" style="margin:12px 0 0">This is a clickable demo. Profile changes and account actions are not connected to a live service.</p></div></div>
         </div>
       </section>
@@ -321,15 +321,24 @@ $('#enableNotificationsLogin').addEventListener('click',async()=>{
 $('#notNowNotifications').addEventListener('click',finishNotificationPrompt);
 $('#notifications').addEventListener('click',showNotificationPrompt);
 function showFirstUseNotificationPrompt(){let asked=false;try{asked=localStorage.getItem(NOTIFICATION_PROMPT_KEY)==='yes'}catch{}if(!asked&&(!('Notification' in window)||Notification.permission==='default'))showNotificationPrompt()}
-const AI_API_URL='https://farmsaathi-backend-sdnc.onrender.com/api/chat'; // Optional external AI endpoint; built-in trained Agri-AI runs locally by default.
+const AI_API_URL=''; // Optional external AI endpoint; built-in trained Agri-AI runs locally by default.
 const FS_KB_STORAGE_KEY='farmsaathi_custom_kb_v2';
 const FS_INITIAL_KB=[{"id": "nagpur-crops", "category": "Crops", "title": "Best Crops for Nagpur & Vidarbha", "keywords": ["nagpur", "vidarbha", "maharashtra", "kharif", "rabi", "crops", "black soil", "orange", "chilli", "bhiwapur", "best crop", "season", "sowing", "pik", "fasal"], "answer": "Best crops for Nagpur & Vidarbha (mostly black soil):\n• Monsoon (Kharif): Soybean, Cotton, Rice (east Vidarbha), Tur (Arhar) dal, Maize, Jowar, and Groundnut.\n• Winter (Rabi, sow Oct–Nov, harvest Jan–Mar): Wheat, Gram (Chana), Rabi Jowar, Linseed, Mustard, Onion, Garlic, and Chilli.\n• Famous local fruits & spices: Nagpur Orange and Bhiwapur Chilli.", "source": "ICAR & Nagpur Agriculture Guide", "url": "https://indiandistricts.in/statistics/maharashtra/nagpur/agriculture/"}, {"id": "maharashtra-regions", "category": "Crops", "title": "Best Crops by Maharashtra Region", "keywords": ["konkan", "marathwada", "western maharashtra", "vidarbha", "region", "red soil", "laterite", "black soil", "rainfall", "drought", "cropping system"], "answer": "Best crops across Maharashtra:\n• Vidarbha: Cotton, Soybean, and Rice in eastern areas.\n• Marathwada: Cotton, Soybean, and Tur dal (handles less rain well).\n• Western Maharashtra: Sugarcane, Maize, and Soybean.\n• Konkan: Rice, pulses, and vegetables.\n• Good 2-crop plan: Grow Kharif Soybean first, then Rabi Jowar or Gram (Chana) in deep soil.", "source": "ICAR Maharashtra", "url": "https://icar.org.in/en/node/17272"}, {"id": "cotton-npk", "category": "Soil & Fertilizer", "title": "Cotton Fertilizer Guide (NPK)", "keywords": ["cotton", "kapus", "kapas", "npk", "fertilizer", "urea", "dap", "khat", "dose", "hybrid", "rainfed", "irrigated", "zinc", "ferrous"], "answer": "Recommended fertilizer for Cotton (per hectare):\n• Irrigated Hybrid Cotton: 100 kg N : 50 kg P : 50 kg K + 10 tonnes farmyard manure (gobar khat). Adding 10 kg zinc sulphate helps yield.\n• Rainfed Hybrid Cotton: 50 kg N : 25 kg P : 25 kg K (give half Nitrogen at sowing, half when squares form).\n• Simple tip: Give base fertilizer right at sowing—delaying by 15–30 days cuts yield. Placing fertilizer near the plant root (ring method) gives 10–12% more cotton than throwing it everywhere.", "source": "Dr. PDKV Akola", "url": "https://www.pdkv.ac.in/?page_id=4211"}, {"id": "soybean-npk", "category": "Soil & Fertilizer", "title": "Soybean Fertilizer Guide (NPK)", "keywords": ["soybean", "soyabean", "npk", "fertilizer", "rhizobium", "fym", "flowering", "cash crop", "dose", "khat"], "answer": "Recommended fertilizer for Soybean (per hectare):\n• At sowing: 20 kg N : 50 kg P : 20 kg K + 5 tonnes farmyard manure (gobar khat).\n• Coat seeds with Rhizobium powder before sowing—it helps the plant make its own nitrogen.\n• At flowering: Giving 20 kg extra Nitrogen per hectare boosts grain yield.\n• Make sure rainwater drains out—standing water rots soybean roots.", "source": "Dr. PDKV Akola & ICAR", "url": "https://icar.org.in/sites/default/files/2023-02/NRM-2702.pdf"}, {"id": "paddy-npk", "category": "Soil & Fertilizer", "title": "Paddy (Rice) Fertilizer Guide", "keywords": ["paddy", "rice", "dhan", "bhat", "npk", "fertilizer", "hybrid rice", "upland", "lowland", "urea", "lcc"], "answer": "Recommended fertilizer for Paddy / Rice (per hectare):\n• Upland Rice: 90 kg N : 60 kg P : 60 kg K.\n• Lowland Rice: 100 kg N : 60 kg P : 60 kg K.\n• Hybrid Rice: 120–150 kg N : 60 kg P : 60 kg K.\n• Tip: Give Urea (Nitrogen) in 2–3 split doses instead of all at once so the plant uses it well and does not fall over.", "source": "ICAR & NFSM Guide", "url": "https://nfsm.gov.in/ReadyReckoner/NFSM_Package.pdf"}, {"id": "wheat-maize-npk", "category": "Soil & Fertilizer", "title": "Wheat, Maize & Linseed Fertilizer Guide", "keywords": ["wheat", "gehu", "gahu", "maize", "makka", "corn", "linseed", "npk", "fertilizer", "ssnm", "rabi", "borax", "zinc"], "answer": "Recommended fertilizer doses (per hectare):\n• Wheat (Rabi): 120 kg N : 60 kg P : 30 kg K (split Urea at sowing and first watering).\n• Maize (Makka): 120 kg N : 60 kg P : 40 kg K.\n• Linseed (Rabi): 60 kg N : 30 kg P : 0 kg K, plus light spray of Zinc (5 g per liter water) and Borax (3 g per liter water).", "source": "ICAR & Dr. PDKV Akola", "url": "https://epubs.icar.org.in/index.php/AAR/article/view/44073"}, {"id": "chickpea-tur", "category": "Crops", "title": "Gram (Chana) & Tur (Arhar) Tips", "keywords": ["chickpea", "gram", "chana", "harbhara", "tur", "arhar", "pigeonpea", "pulses", "dal", "pdkv", "kabuli", "urea spray"], "answer": "Helpful tips for Gram (Chana) & Tur dal:\n• Gram (Chana): PDKV Kabuli-5 is ready in about 104 days (good yield ~20 quintals/ha). In dry/rainfed fields, a light urea spray when flowers start and again 10 days later can boost yield by ~20%.\n• Tur (Arhar) dal: Handles low rain very well and naturally makes your soil richer for the next crop.", "source": "Dr. PDKV Akola & ICAR", "url": "https://www.pdkv.ac.in/Circulars/Recom-2025English.pdf"}, {"id": "soil-health-card", "category": "Soil & Fertilizer", "title": "How to Read Your Soil Test Report", "keywords": ["soil", "fertility", "soil test", "soil health card", "shc", "organic carbon", "oc", "nitrogen", "phosphorus", "potassium", "mati", "mitti", "low", "medium", "high"], "answer": "Simple way to read your Soil Health Card:\n• Organic Carbon (soil life): Below 0.50% is Low | 0.50–0.75% is Good.\n• Nitrogen (N): Below 280 kg/ha is Low | 280–560 is Good (Nagpur soils are often Low).\n• Phosphorus (P): Below 10 kg/ha is Low | 10–25 is Good.\n• Potassium (K): Below 120 kg/ha is Low | 120–280 is Good.\n• Tip: Black soil usually has plenty of Potash (K), but needs more gobar khat (FYM), Nitrogen, and Phosphorus.", "source": "Soil Health Card (Govt. of India)", "url": "https://soilhealth.dac.gov.in/"}, {"id": "soil-ph", "category": "Soil & Fertilizer", "title": "Soil pH — How to Fix Acidic or Alkaline Soil", "keywords": ["ph", "acidic", "alkaline", "sodic", "lime", "gypsum", "chuna", "soil correction", "reclamation", "fertility", "pressmud"], "answer": "Simple Soil pH Guide:\n• Best pH for most crops: 6.0 to 7.5 (plants absorb fertilizer easily here).\n• Too low / Acidic (pH under 5.5): Mix agricultural Lime (chuna) into the soil as per your soil test.\n• Too high / Alkaline (pH over 8.0): Mix Gypsum (about 1 tonne/ha lowered pH from 8.4 to 7.9 in trials) + gobar khat / compost. This unlocks hidden nutrients in the soil.", "source": "ICAR Soil Health Guide", "url": "https://icar.org.in/sites/default/files/2026-07/Acid%20Soils%20of%20India.pdf"}, {"id": "yellow-leaves", "category": "Pests & Disease", "title": "Why Leaves Turn Yellow & Easy Fixes", "keywords": ["yellow", "yellowing", "leaves", "leaf", "chlorosis", "pila", "pivle", "iron", "zinc", "nitrogen", "deficiency", "ferrous", "waterlogging", "root rot"], "answer": "Check WHICH leaves are yellow first:\n1. Older/bottom leaves are pale yellow → Plant needs Nitrogen: Give a light split dose of Urea.\n2. New/top leaves are yellow with green lines (veins) → Plant needs Iron: Spray 1% ferrous sulphate (10 grams per 1 liter of water), 2–3 times. Do not mix it with zinc in soil.\n3. Stunted new leaves with brown patches → Plant needs Zinc: Mix zinc sulphate into soil before sowing (16–25 kg per acre depending on grade).\n4. Whole low patch turned yellow after rain → Standing water: Dig small drains right away so roots can breathe.", "source": "ICAR Crop Care Guide", "url": "https://icar.org.in/en/node/6335"}, {"id": "watering-drainage", "category": "Weather & Irrigation", "title": "Watering & Rainwater Drainage Tips", "keywords": ["watering", "irrigation", "pani", "sinchan", "drainage", "waterlogging", "mulching", "drought", "moisture", "dry spell", "drip"], "answer": "Simple Watering & Drainage Tips:\n• Too much rain: Never let water stand in the field—it rots roots and washes away fertilizer. Open small water drains early.\n• Dry spell / less rain: Cover soil between rows with dry crop mulch to hold moisture longer.\n• Drip watering: Giving half fertilizer in soil and half through drip saves both water and fertilizer.", "source": "ICAR Water Management", "url": "https://icar.org.in/sites/default/files/inline-files/Crop_Management.pdf"}, {"id": "imd-weather-advisory", "category": "Weather & Irrigation", "title": "Protecting Crops in Bad Weather", "keywords": ["imd", "gkms", "heatwave", "frost", "heavy rain", "storm", "hail", "cyclone", "agromet", "weather protection", "climate"], "answer": "Simple Weather Safety for Crops:\n• Before heavy rain: Stop spraying medicine or urea, clear field drains, and harvest ready crops early.\n• Very hot days (heatwave): Give light watering in the evening and use mulch to keep roots cool.\n• Very cold nights (frost): Light evening watering protects winter wheat, gram, and fruit trees from cold damage.\n• Tip: Type \"Weather in Nagpur\" (or your town name) to check today's live weather and spraying safety.", "source": "IMD Weather Advisory", "url": "https://mausam.imd.gov.in/responsive/agromet_adv_ser_state_current.php"}, {"id": "msp-kharif-2026", "category": "MSP & Schemes", "title": "Government Crop Prices (MSP 2026-27)", "keywords": ["msp", "price", "rate", "bhav", "quintal", "market", "mandi", "kharif", "rabi", "2026", "2027", "soybean", "cotton", "paddy", "wheat", "tur", "mustard", "maize"], "answer": "Official Government Support Prices (MSP per quintal):\n• Kharif 2026-27:\n  – Paddy (Dhan): ₹2,441 (Common) | ₹2,461 (Grade A)\n  – Soybean (Yellow): ₹5,708\n  – Cotton (Medium): ₹8,267\n  – Tur / Arhar dal: ₹8,450\n  – Maize (Makka): ₹2,410\n  – Sesamum (Til): ₹10,346\n• Rabi 2027-28:\n  – Wheat (Gehu): ₹2,610\n  – Mustard (Sarso): ₹6,613", "source": "Govt. of India (PIB MSP)", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"}, {"id": "govt-schemes", "category": "MSP & Schemes", "title": "Helpful Government Schemes for Farmers", "keywords": ["scheme", "yojana", "pmfby", "insurance", "bima", "pm kisan", "pmkisan", "soil health card", "subsidy", "government", "sarkari"], "answer": "3 Important Government Schemes for Farmers:\n• PMFBY Crop Insurance (pmfby.gov.in): Protects your crop against heavy rain, drought, hail, and pests.\n• Soil Health Card (soilhealth.dac.gov.in): Get your soil tested for 12 nutrients and get a crop-wise fertilizer chart.\n• PM-KISAN (pmkisan.gov.in): Direct financial support sent straight to eligible farmers' bank accounts.", "source": "Ministry of Agriculture (Govt. of India)", "url": "https://pmfby.gov.in/"}, {"id": "nagpur-orange", "category": "Crops", "title": "Nagpur Orange (Santra) Seasons", "keywords": ["orange", "santra", "citrus", "ambiya", "mrig", "bahar", "horticulture", "fruit", "kalamna", "apmc"], "answer": "Nagpur Orange (Santra) has two harvest seasons:\n• Ambiya Bahar: Ready Sept to Dec (slightly tangy taste).\n• Mrig Bahar: Ready in January (sweeter taste).\n• Tip: Most farmers take only one crop per year so the orange trees stay strong and healthy. Main Nagpur mandi is Kalamna APMC Market Yard.", "source": "Nagpur Agriculture Guide", "url": "https://indiandistricts.in/statistics/maharashtra/nagpur/agriculture/"}, {"id": "biofertilizers-ipm", "category": "Soil & Fertilizer", "title": "Organic & Natural Soil Boosters", "keywords": ["organic", "biofertilizer", "vermicompost", "fym", "azospirillum", "psb", "trichoderma", "dhaincha", "green manure", "jaivik"], "answer": "Easy ways to make your soil naturally richer:\n• Mix 5 tonnes of gobar khat (FYM) or vermicompost per hectare with half chemical fertilizer + bio-fertilizers (Rhizobium for soybean/pulses, PSB for other crops).\n• Grow Dhaincha (green manure) for 40–50 days and plough it into the soil before planting—it boosts soil strength and prevents yellow leaves.", "source": "ICAR Organic Farming Guide", "url": "https://icar.org.in/sites/default/files/2022-06/ICAR-technologies-Biofertilizers.pdf"}];
 let fsKnowledgeBase=[];
 try{const savedKb=localStorage.getItem(FS_KB_STORAGE_KEY);fsKnowledgeBase=savedKb?JSON.parse(savedKb):[...FS_INITIAL_KB]}catch{fsKnowledgeBase=[...FS_INITIAL_KB]}
-const FS_SYNONYMS={kapus:'cotton',kapas:'cotton',soyabean:'soybean',dhan:'paddy',bhat:'paddy',gehu:'wheat',gahu:'wheat',chana:'chickpea',harbhara:'chickpea',arhar:'tur',makka:'maize',santra:'orange',mirchi:'chilli',khat:'fertilizer',khad:'fertilizer',mati:'soil',mitti:'soil',mausam:'weather',havaman:'weather',barish:'rain',paus:'rain',pani:'watering',sinchan:'irrigation',pila:'yellow',pivle:'yellow',bhav:'msp',rate:'msp',mandi:'msp',bima:'pmfby',yojana:'scheme',chuna:'lime'};
+const FS_SYNONYMS={
+  kapus:'cotton',kapas:'cotton',soyabean:'soybean',dhan:'paddy',bhat:'paddy',gehu:'wheat',gahu:'wheat',chana:'chickpea',harbhara:'chickpea',arhar:'tur',makka:'maize',santra:'orange',mirchi:'chilli',khat:'fertilizer',khad:'fertilizer',mati:'soil',mitti:'soil',mausam:'weather',havaman:'weather',barish:'rain',paus:'rain',pani:'watering',sinchan:'irrigation',pila:'yellow',pivle:'yellow',bhav:'msp',rate:'msp',mandi:'msp',bima:'pmfby',yojana:'scheme',chuna:'lime',
+  'कपास':'cotton','कापूस':'cotton','सोयाबीन':'soybean','धान':'paddy','भात':'paddy','गेहूं':'wheat','गेहूँ':'wheat','गहू':'wheat','चना':'chickpea','हरभरा':'chickpea','तूर':'tur','अरहर':'tur','मक्का':'maize','मका':'maize','संतरा':'orange','संत्रा':'orange','खाद':'fertilizer','खत':'fertilizer','यूरिया':'fertilizer','मिट्टी':'soil','माती':'soil','मौसम':'weather','हवामान':'weather','बारिश':'rain','पाऊस':'rain','पानी':'watering','पाणी':'watering','पीले':'yellow','पीला':'yellow','पिवळी':'yellow','पिवळे':'yellow','पत्ते':'leaves','पाने':'leaves','भाव':'msp','मंडी':'msp','बीमा':'pmfby','विमा':'pmfby','योजना':'scheme','नागपुर':'nagpur','नागपूर':'nagpur',
+  'வானிலை':'weather','மழை':'rain','மஞ்சள்':'yellow','உரம்':'fertilizer','மண்':'soil','பருத்தி':'cotton','நெல்':'paddy','விலை':'msp',
+  'వాతావరణం':'weather','వర్షం':'rain','పసుపు':'yellow','ఎరువు':'fertilizer','మట్టి':'soil','పత్తి':'cotton','వరి':'paddy','ధర':'msp',
+  'હવામાન':'weather','વરસાદ':'rain','પીળા':'yellow','ખાતર':'fertilizer','માટી':'soil','કપાસ':'cotton','ભાવ':'msp',
+  'ਮੌਸਮ':'weather','ਮੀਂਹ':'rain','ਪੀਲੇ':'yellow','ਖਾਦ':'fertilizer','ਮਿੱਟੀ':'soil','ਕਣਕ':'wheat','ਝੋਨਾ':'paddy','ਭਾਅ':'msp',
+  'আবহাওয়া':'weather','বৃষ্টি':'rain','হলুদ':'yellow','সার':'fertilizer','মাটি':'soil','ধান':'paddy','দাম':'msp',
+  'ಹವಾಮಾನ':'weather','ಮಳೆ':'rain','ಹಳದಿ':'yellow','ಗೊಬ್ಬರ':'fertilizer','ಮಣ್ಣು':'soil','ಭತ್ತ':'paddy','ಬೆಲೆ':'msp'
+};
 const FS_STOPWORDS=new Set(['the','is','at','which','on','and','a','an','in','to','for','of','with','my','me','i','can','how','what','when','where','tell','give','about','are','do','does','should','best','good','crop','farm','farming','please','help']);
 let fsTfidfModel=null;
-function fsTokenize(text){const raw=String(text||'').toLowerCase().replace(/[^a-z0-9\s.]/g,' ').split(/\s+/).filter(Boolean);const out=[];for(const t of raw){if(t.length<2||FS_STOPWORDS.has(t))continue;const m=FS_SYNONYMS[t]||t;out.push(m);if(m.endsWith('s')&&m.length>4)out.push(m.slice(0,-1))}return out}
+function fsTokenize(text){const raw=String(text||'').toLowerCase().replace(/[^a-z0-9\u0900-\u0dff\s.]/g,' ').split(/\s+/).filter(Boolean);const out=[];for(const t of raw){if(t.length<2||FS_STOPWORDS.has(t))continue;const m=FS_SYNONYMS[t]||t;out.push(m);if(m.endsWith('s')&&m.length>4&&/^[a-z]+$/.test(m))out.push(m.slice(0,-1))}return out}
 function fsTrainModel(docs){const df={},vecs=[],N=docs.length;for(const doc of docs){const txt=`${doc.title} ${doc.title} ${doc.category} ${(doc.keywords||[]).join(' ')} ${(doc.keywords||[]).join(' ')} ${doc.answer}`;const toks=fsTokenize(txt),tf={},seen=new Set();for(const t of toks){tf[t]=(tf[t]||0)+1;if(!seen.has(t)){df[t]=(df[t]||0)+1;seen.add(t)}}vecs.push({doc,tf,total:toks.length||1})}const idf={};for(const k of Object.keys(df))idf[k]=Math.log((N+1)/(df[k]+1))+1;const normed=vecs.map(({doc,tf,total})=>{const vec={};let s=0;for(const [k,c] of Object.entries(tf)){const w=(c/total)*(idf[k]||1);vec[k]=w;s+=w*w}return {doc,vec,norm:Math.sqrt(s)||1}});fsTfidfModel={idf,docs:normed,vocabSize:Object.keys(idf).length};const b=$('#assistantVocabBadge');if(b)b.textContent=`${docs.length} topics`;const st=$('#assistantConnectionStatus');if(st&&!AI_API_URL)st.textContent='Simple crop, soil & live weather advice'}
 function fsQueryModel(q,topK=2){if(!fsTfidfModel)fsTrainModel(fsKnowledgeBase);const toks=fsTokenize(q);if(!toks.length)return [];const qtf={},qvec={};let qs=0;for(const t of toks)qtf[t]=(qtf[t]||0)+1;for(const [k,c] of Object.entries(qtf)){const w=(c/toks.length)*(fsTfidfModel.idf[k]||1);qvec[k]=w;qs+=w*w}const qn=Math.sqrt(qs)||1;return fsTfidfModel.docs.map(item=>{let dot=0;for(const [k,qw] of Object.entries(qvec))if(item.vec[k])dot+=qw*item.vec[k];return {doc:item.doc,score:dot/(qn*item.norm)}}).sort((a,b)=>b.score-a.score).slice(0,topK).filter(x=>x.score>0.04)}
 async function fsFetchWeatherReply(city){
@@ -371,7 +380,7 @@ function addMessage(text,type,meta=''){const box=$('#messages');const d=document
 async function trainedAgriReply(text){
   const q=text.toLowerCase();
   if(/poison|swallow|ingest|eye|skin exposure|breathed|inhaled|sick after spray/.test(q))return {text:'If a person or animal may have been exposed to a farm chemical, stop handling it and seek urgent help from local emergency or medical services. Follow the product label and keep its container available for responders.',meta:'Emergency Safety Guidance'};
-  if(/\b(weather|forecast|rain|temperature|humidity|wind|spray|mausam|havaman|barish|paus)\b/i.test(q)){
+  if(/(\b(weather|forecast|rain|temperature|humidity|wind|spray|mausam|havaman|barish|paus)\b|मौसम|हवामान|बारिश|पाऊस|வானிலை|மழை|వాతావరణం|వర్షం|હવામાન|વરસાદ|ਮੌਸਮ|ਮੀਂਹ|আবহাওয়া|বৃষ্টি|ಹವಾಮಾನ|ಮಳೆ)/i.test(q)){
     try{return await fsFetchWeatherReply(fsExtractCity(text))}
     catch(e){return {text:`Could not reach live Open-Meteo right now (${e.message}). General IMD GKMS guidance: postpone spraying if rain is expected or wind > 15 km/h; clear field drains before heavy rain; give light evening irrigation during heatwaves (>38°C).`,meta:'IMD GKMS Offline Fallback'}}
   }
@@ -405,7 +414,7 @@ async function send(){
       replyObj=await trainedAgriReply(text);
     }
     chatHistory.push({role:'assistant',content:replyObj.text});
-    bubble.innerHTML=esc(replyObj.text).replace(/\n/g,'<br>')+`<small>${esc(replyObj.meta)} <button type="button" class="speak-btn" data-speak="1">🔊 Listen</button></small>`;
+    bubble.innerHTML=esc(replyObj.text).replace(/\n/g,'<br>')+`<small>${esc(replyObj.meta)} <button type="button" class="speak-btn" data-speak="1">🔊 Listen</button></small>`;if(fsVoicePref.autoSpeak)fsSpeakText(replyObj.text,bubble.querySelector('.speak-btn'));
   }catch(error){
     const fb=await trainedAgriReply(text);
     chatHistory.push({role:'assistant',content:fb.text});
@@ -527,6 +536,12 @@ function applyLanguage(lang){
   if(firstBot)firstBot.innerHTML=esc(t.aiWelcome)+'<small>FarmSaathi Helper</small>';
   $$('#messages .suggestions .suggestion').forEach((btn,i)=>{if(t.chips[i])btn.textContent=t.chips[i]});
   Object.entries(t.pages).forEach(([pid,title])=>{const h=document.querySelector(`#page-${pid} .page-head h1`);if(h)h.textContent=title});
+  if(typeof fsVoicePref!=='undefined'){
+    if('speechSynthesis' in window)window.speechSynthesis.cancel();
+    fsVoicePref.voiceURI='auto';
+    if(typeof saveVoicePref==='function')saveVoicePref();
+    if(typeof fsPopulateVoiceList==='function')fsPopulateVoiceList();
+  }
 }
 function renderFarmRecords(){
   const sr=$('#soilRecords');
@@ -539,15 +554,82 @@ renderFarmRecords();
 
 // === VOICE ASK (MIC) & READ-ALOUD (SPEAKER) IN INDIAN LANGUAGES ===
 const FS_SPEECH_LOCALE={English:'en-IN',Hindi:'hi-IN',Marathi:'mr-IN',Tamil:'ta-IN',Telugu:'te-IN',Gujarati:'gu-IN',Punjabi:'pa-IN',Bengali:'bn-IN',Kannada:'kn-IN'};
+const FS_VOICE_PREF_KEY='farmsaathi_voice_pref_v1';
+let fsVoicePref={voiceURI:'auto',autoSpeak:false};
+try{const vp=localStorage.getItem(FS_VOICE_PREF_KEY);if(vp)fsVoicePref={...fsVoicePref,...JSON.parse(vp)}}catch{}
+function saveVoicePref(){try{localStorage.setItem(FS_VOICE_PREF_KEY,JSON.stringify(fsVoicePref))}catch{}}
+
+function fsPickBestVoice(langCode){
+  if(!('speechSynthesis' in window))return null;
+  const voices=window.speechSynthesis.getVoices()||[];
+  if(!voices.length)return null;
+  const prefix=langCode.split('-')[0].toLowerCase();
+  if(fsVoicePref.voiceURI&&fsVoicePref.voiceURI!=='auto'){
+    const exact=voices.find(v=>v.voiceURI===fsVoicePref.voiceURI&&v.lang.toLowerCase().startsWith(prefix));
+    if(exact)return exact;
+  }
+  const candidates=voices.filter(v=>v.lang.toLowerCase().startsWith(prefix));
+  const pool=candidates.length?candidates:voices.filter(v=>v.lang.toLowerCase().startsWith('en'));
+  const scoreVoice=v=>{
+    let sc=0;
+    const n=(v.name+' '+v.voiceURI).toLowerCase();
+    if(v.lang.toLowerCase()===langCode.toLowerCase())sc+=30;
+    if(/natural|neural|online|premium|enhanced/.test(n))sc+=50;
+    if(/google|swara|neerja|madhur|aarohi|pallavi|shruti|dhwani|tanishaa|sapna|kavya/.test(n))sc+=35;
+    if(/female|samantha|aria|jenny|veena|lekha|heera/.test(n))sc+=15;
+    if(/compact|espeak|festival/.test(n))sc-=40;
+    return sc;
+  };
+  return pool.sort((a,b)=>scoreVoice(b)-scoreVoice(a))[0]||voices[0];
+}
+
+function fsPopulateVoiceList(){
+  const sel=$('#voiceSelect');
+  if(!sel||!('speechSynthesis' in window))return;
+  const voices=window.speechSynthesis.getVoices()||[];
+  const langCode=FS_SPEECH_LOCALE[profile.language]||'en-IN';
+  const prefix=langCode.split('-')[0].toLowerCase();
+  const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(prefix)||v.lang.toLowerCase().startsWith('en-in')||v.lang.toLowerCase().startsWith('en'));
+  const list=matching.length?matching:voices;
+  sel.innerHTML='<option value="auto">Auto · Best Natural Voice</option>'+list.slice(0,30).map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+  sel.value=fsVoicePref.voiceURI||'auto';
+}
+if('speechSynthesis' in window){
+  fsPopulateVoiceList();
+  window.speechSynthesis.onvoiceschanged=fsPopulateVoiceList;
+}
+$('#voiceSelect')?.addEventListener('change',e=>{fsVoicePref.voiceURI=e.target.value;saveVoicePref();toast('AI voice updated! Tap Listen to hear it.')});
+function updateAutoSpeakBtn(){
+  const b=$('#autoSpeakToggle');
+  if(b)b.textContent=fsVoicePref.autoSpeak?'🔊 On':'🔇 Off';
+}
+updateAutoSpeakBtn();
+$('#autoSpeakToggle')?.addEventListener('click',()=>{fsVoicePref.autoSpeak=!fsVoicePref.autoSpeak;saveVoicePref();updateAutoSpeakBtn();toast(fsVoicePref.autoSpeak?'Auto-speak turned ON':'Auto-speak turned OFF')});
+
 function fsSpeakText(text,btn){
   if(!('speechSynthesis' in window)){toast('Voice read-aloud is not supported in this browser.');return}
-  if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();if(btn&&btn.dataset.playing==='1'){btn.dataset.playing='0';btn.textContent='🔊 Listen';return}}
-  const u=new SpeechSynthesisUtterance(String(text||'').replace(/[•*]/g,' '));
-  u.lang=FS_SPEECH_LOCALE[profile.language]||'en-IN';
-  u.rate=0.95;
-  if(btn){btn.dataset.playing='1';btn.textContent='⏹ Stop'}
-  u.onend=u.onerror=()=>{if(btn){btn.dataset.playing='0';btn.textContent='🔊 Listen'}};
-  window.speechSynthesis.speak(u);
+  if(window.speechSynthesis.speaking){
+    window.speechSynthesis.cancel();
+    $$('.speak-btn[data-playing="1"]').forEach(b=>{b.dataset.playing='0';b.textContent='🔊 Listen'});
+    if(btn&&btn.dataset.wasPlaying==='1'){btn.dataset.wasPlaying='0';return}
+  }
+  const clean=String(text||'').replace(/[•*🌱🌾🐛💧🌦️🏛️💸₹]/g,m=>m==='₹'?'rupees ':' ').replace(/\s+/g,' ').trim();
+  if(!clean)return;
+  const chunks=clean.match(/[^.!?\n।]+[.!?\n।]*/g)||[clean];
+  const langCode=FS_SPEECH_LOCALE[profile.language]||'en-IN';
+  const chosenVoice=fsPickBestVoice(langCode);
+  if(btn){btn.dataset.playing='1';btn.dataset.wasPlaying='1';btn.textContent='⏹ Stop'}
+  chunks.forEach((part,idx)=>{
+    const u=new SpeechSynthesisUtterance(part.trim());
+    u.lang=chosenVoice?chosenVoice.lang:langCode;
+    if(chosenVoice)u.voice=chosenVoice;
+    u.rate=1.02;
+    u.pitch=1.05;
+    if(idx===chunks.length-1){
+      u.onend=u.onerror=()=>{if(btn){btn.dataset.playing='0';btn.dataset.wasPlaying='0';btn.textContent='🔊 Listen'}};
+    }
+    window.speechSynthesis.speak(u);
+  });
 }
 document.body.addEventListener('click',e=>{
   const sb=e.target.closest('.speak-btn');
@@ -559,23 +641,66 @@ document.body.addEventListener('click',e=>{
   fsSpeakText(clone.textContent.trim(),sb);
 });
 let fsRecog=null;
+function setVoiceStatus(msg){
+  const bar=$('#voiceStatusBar');
+  if(!bar)return;
+  if(msg){bar.textContent=msg;bar.style.display='block'}
+  else{bar.style.display='none';bar.textContent=''}
+}
 $('#voiceMicBtn')?.addEventListener('click',()=>{
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){toast('Voice typing is not supported in this browser. Try Chrome on Android or desktop.');return}
+  if(!SR){
+    toast('Voice chat needs Chrome or Edge (Android/Desktop) on your live HTTPS link.');
+    setVoiceStatus('Voice input is not supported in this browser. Open your live GitHub Pages link in Chrome.');
+    return;
+  }
   const btn=$('#voiceMicBtn');
   if(fsRecog){try{fsRecog.stop()}catch{}return}
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  const langName=profile.language||'English';
   fsRecog=new SR();
-  fsRecog.lang=FS_SPEECH_LOCALE[profile.language]||'en-IN';
-  fsRecog.interimResults=false;
+  fsRecog.lang=FS_SPEECH_LOCALE[langName]||'en-IN';
+  fsRecog.interimResults=true;
+  fsRecog.continuous=false;
+  let finalTranscript='';
   btn.classList.add('listening');
-  toast('Listening in '+(profile.language||'English')+'… speak your question');
+  setVoiceStatus('🎙️ Listening in '+langName+'… speak now (tap 🎙️ to stop)');
   fsRecog.onresult=ev=>{
-    const spoken=ev.results?.[0]?.[0]?.transcript||'';
-    if(spoken){$('#chatInput').value=spoken;resizeChatInput();send()}
+    let interim='';
+    for(let i=ev.resultIndex;i<ev.results.length;i++){
+      const tr=ev.results[i][0].transcript;
+      if(ev.results[i].isFinal)finalTranscript+=tr+' ';
+      else interim+=tr;
+    }
+    const preview=(finalTranscript+interim).trim();
+    if(preview){$('#chatInput').value=preview;resizeChatInput()}
   };
-  fsRecog.onerror=()=>toast('Could not hear voice clearly. Please try again.');
-  fsRecog.onend=()=>{btn.classList.remove('listening');fsRecog=null};
-  try{fsRecog.start()}catch{btn.classList.remove('listening');fsRecog=null}
+  fsRecog.onerror=ev=>{
+    const code=ev?.error||'';
+    if(code==='not-allowed'||code==='service-not-allowed'){
+      setVoiceStatus('Microphone blocked. Open your live HTTPS site (amittidke44.github.io) in Chrome and tap Allow Microphone.');
+      toast('Microphone permission blocked in this browser/preview.');
+    }else if(code==='no-speech'){
+      setVoiceStatus('No speech heard — tap 🎙️ and speak clearly near the mic.');
+    }else{
+      setVoiceStatus('Voice error ('+code+'). Check internet & try again in Chrome.');
+    }
+  };
+  fsRecog.onend=()=>{
+    btn.classList.remove('listening');
+    fsRecog=null;
+    const spoken=finalTranscript.trim()||$('#chatInput').value.trim();
+    if(spoken&&$('#chatInput').value.trim()){
+      setVoiceStatus('');
+      send();
+    }else{
+      setTimeout(()=>setVoiceStatus(''),3500);
+    }
+  };
+  try{fsRecog.start()}catch(e){
+    btn.classList.remove('listening');fsRecog=null;
+    setVoiceStatus('Could not start microphone. Open your live GitHub Pages HTTPS link in Chrome.');
+  }
 });
 
 // === PER-ACRE FERTILIZER BAG & MSP PROFIT CALCULATOR ===
