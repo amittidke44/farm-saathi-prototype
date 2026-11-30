@@ -641,28 +641,25 @@ document.body.addEventListener('click',e=>{
   fsSpeakText(clone.textContent.trim(),sb);
 });
 let fsRecog=null;
-function setVoiceStatus(msg){
+function setVoiceStatus(msg,isErr=false){
   const bar=$('#voiceStatusBar');
   if(!bar)return;
-  if(msg){bar.textContent=msg;bar.style.display='block'}
-  else{bar.style.display='none';bar.textContent=''}
+  if(msg){
+    bar.textContent=msg;
+    bar.style.display='block';
+    bar.style.background=isErr?'#fef2f2':'var(--green-pale)';
+    bar.style.color=isErr?'#991b1b':'var(--green-dark)';
+  }else{bar.style.display='none';bar.textContent=''}
 }
-$('#voiceMicBtn')?.addEventListener('click',()=>{
+async function startSpeechRecognition(langCode,langName,retried){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){
-    toast('Voice chat needs Chrome or Edge (Android/Desktop) on your live HTTPS link.');
-    setVoiceStatus('Voice input is not supported in this browser. Open your live GitHub Pages link in Chrome.');
-    return;
-  }
   const btn=$('#voiceMicBtn');
-  if(fsRecog){try{fsRecog.stop()}catch{}return}
-  if('speechSynthesis' in window)window.speechSynthesis.cancel();
-  const langName=profile.language||'English';
+  let finalTranscript='',hadError=false;
   fsRecog=new SR();
-  fsRecog.lang=FS_SPEECH_LOCALE[langName]||'en-IN';
+  fsRecog.lang=langCode;
   fsRecog.interimResults=true;
   fsRecog.continuous=false;
-  let finalTranscript='';
+  fsRecog.maxAlternatives=1;
   btn.classList.add('listening');
   setVoiceStatus('🎙️ Listening in '+langName+'… speak now (tap 🎙️ to stop)');
   fsRecog.onresult=ev=>{
@@ -676,31 +673,60 @@ $('#voiceMicBtn')?.addEventListener('click',()=>{
     if(preview){$('#chatInput').value=preview;resizeChatInput()}
   };
   fsRecog.onerror=ev=>{
-    const code=ev?.error||'';
+    hadError=true;
+    const code=ev?.error||'unknown';
+    if((code==='language-not-supported'||code==='service-not-allowed')&&!retried&&langCode!=='en-IN'){
+      fsRecog=null;btn.classList.remove('listening');
+      startSpeechRecognition('en-IN','English (India)',true);
+      return;
+    }
     if(code==='not-allowed'||code==='service-not-allowed'){
-      setVoiceStatus('Microphone blocked. Open your live HTTPS site (amittidke44.github.io) in Chrome and tap Allow Microphone.');
-      toast('Microphone permission blocked in this browser/preview.');
+      setVoiceStatus('Mic blocked: tap the lock/settings icon in Chrome address bar → Permissions → Allow Microphone, or open your live HTTPS site in Chrome.',true);
     }else if(code==='no-speech'){
-      setVoiceStatus('No speech heard — tap 🎙️ and speak clearly near the mic.');
+      setVoiceStatus('No voice heard. Tap 🎙️ again and speak closer to the mic.',true);
+    }else if(code==='audio-capture'){
+      setVoiceStatus('No microphone found or another app is using the mic.',true);
+    }else if(code==='network'){
+      setVoiceStatus('Voice recognition needs an active internet connection in Chrome.',true);
     }else{
-      setVoiceStatus('Voice error ('+code+'). Check internet & try again in Chrome.');
+      setVoiceStatus('Voice mode error ('+code+'). Tip: tap the text box and use your phone keyboard mic 🎙️.',true);
     }
   };
   fsRecog.onend=()=>{
     btn.classList.remove('listening');
     fsRecog=null;
-    const spoken=finalTranscript.trim()||$('#chatInput').value.trim();
-    if(spoken&&$('#chatInput').value.trim()){
+    const spoken=(finalTranscript||$('#chatInput').value||'').trim();
+    if(spoken&&!hadError){
       setVoiceStatus('');
       send();
-    }else{
-      setTimeout(()=>setVoiceStatus(''),3500);
     }
   };
   try{fsRecog.start()}catch(e){
     btn.classList.remove('listening');fsRecog=null;
-    setVoiceStatus('Could not start microphone. Open your live GitHub Pages HTTPS link in Chrome.');
+    setVoiceStatus('Could not start mic ('+(e?.message||'blocked')+'). Open your live link in Chrome or use your phone keyboard mic.',true);
   }
+}
+$('#voiceMicBtn')?.addEventListener('click',async()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    setVoiceStatus('This browser does not support in-app mic. Open in Chrome, or tap the text box and use your keyboard mic 🎙️.',true);
+    $('#chatInput')?.focus();
+    return;
+  }
+  if(fsRecog){try{fsRecog.stop()}catch{}return}
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      stream.getTracks().forEach(t=>t.stop());
+    }catch(err){
+      setVoiceStatus('Microphone permission denied. Please tap Allow Microphone in Chrome site settings (lock icon near URL).',true);
+      return;
+    }
+  }
+  const langName=profile.language||'English';
+  const langCode=FS_SPEECH_LOCALE[langName]||'en-IN';
+  startSpeechRecognition(langCode,langName,false);
 });
 
 // === PER-ACRE FERTILIZER BAG & MSP PROFIT CALCULATOR ===
