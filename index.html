@@ -68,6 +68,7 @@ body.logged-out .bottom-nav,body.logged-out .sidebar,body.logged-out .sidebar-ba
 .profit-pill b{display:block;font-size:16px;margin-top:3px}
 @media(max-width:600px){.calc-grid,.profit-strip{grid-template-columns:1fr}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 </head>
 <body class="logged-out">
 <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle"><div class="login-wrap"><div class="login-brand" style="justify-content:space-between"><div style="display:flex;align-items:center;gap:11px"><div class="brand-mark">🌿</div><div><div class="brand-name">FarmSaathi</div><div class="brand-sub" id="loginBrandSub">Your farm, in one place</div></div></div><button type="button" class="lang-btn" id="loginLangBtn">EN ▾</button></div><div class="login-card"><div class="login-art" aria-hidden="true"><div class="sun"></div><div class="field-lines">🌱　🌿　🌱</div><div class="login-art-label">GROW WITH CONFIDENCE</div></div><div class="login-copy"><span class="demo-tag">Prototype · demo OTP only</span><h1 id="loginTitle">Sign in to FarmSaathi</h1><p class="muted">Enter your mobile number to continue to your farm tools and local weather.</p><form id="phoneLoginForm"><div class="field"><label for="loginCountryCode">Country code</label><div class="login-phone-row"><select id="loginCountryCode" autocomplete="tel-country-code" aria-label="Country calling code"><option value="+91" selected>🇮🇳 India (+91)</option><option value="+1">🇺🇸 United States (+1)</option><option value="+1">🇨🇦 Canada (+1)</option><option value="+44">🇬🇧 United Kingdom (+44)</option><option value="+61">🇦🇺 Australia (+61)</option><option value="+880">🇧🇩 Bangladesh (+880)</option><option value="+975">🇧🇹 Bhutan (+975)</option><option value="+55">🇧🇷 Brazil (+55)</option><option value="+86">🇨🇳 China (+86)</option><option value="+20">🇪🇬 Egypt (+20)</option><option value="+33">🇫🇷 France (+33)</option><option value="+49">🇩🇪 Germany (+49)</option><option value="+62">🇮🇩 Indonesia (+62)</option><option value="+98">🇮🇷 Iran (+98)</option><option value="+964">🇮🇶 Iraq (+964)</option><option value="+81">🇯🇵 Japan (+81)</option><option value="+254">🇰🇪 Kenya (+254)</option><option value="+60">🇲🇾 Malaysia (+60)</option><option value="+52">🇲🇽 Mexico (+52)</option><option value="+977">🇳🇵 Nepal (+977)</option><option value="+64">🇳🇿 New Zealand (+64)</option><option value="+234">🇳🇬 Nigeria (+234)</option><option value="+92">🇵🇰 Pakistan (+92)</option><option value="+63">🇵🇭 Philippines (+63)</option><option value="+7">🇷🇺 Russia (+7)</option><option value="+966">🇸🇦 Saudi Arabia (+966)</option><option value="+65">🇸🇬 Singapore (+65)</option><option value="+27">🇿🇦 South Africa (+27)</option><option value="+82">🇰🇷 South Korea (+82)</option><option value="+34">🇪🇸 Spain (+34)</option><option value="+94">🇱🇰 Sri Lanka (+94)</option><option value="+66">🇹🇭 Thailand (+66)</option><option value="+971">🇦🇪 United Arab Emirates (+971)</option><option value="+84">🇻🇳 Vietnam (+84)</option></select><input id="loginPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="15" placeholder="98765 43210" aria-label="Mobile phone number" required></div></div><button class="primary login-continue" type="submit">Send OTP <span aria-hidden="true">→</span></button></form><div class="otp-step" id="otpStep" hidden><div class="warning-note otp-demo-code"><strong>Demo OTP: 123456</strong><br>This code is shown for this prototype only. No SMS was sent.</div><form id="otpLoginForm"><div class="field"><label for="otpInput">Enter 6-digit OTP</label><input id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456" required></div><button class="primary login-continue" type="submit">Verify and continue <span aria-hidden="true">→</span></button></form><button class="text-link change-number" id="changeNumber" type="button">Change phone number</button></div><p class="login-status" id="loginStatus" role="status" aria-live="polite"></p><p class="login-note">This prototype does not send real text messages or verify real accounts. Your phone number stays in this page and is not saved.</p></div></div><div class="login-footer">Made for farmers · Simple tools for everyday decisions</div></div></section>
@@ -235,7 +236,7 @@ body.logged-out .bottom-nav,body.logged-out .sidebar,body.logged-out .sidebar-ba
       <section class="page" id="page-settings">
         <div class="page-head"><div><div class="eyebrow">Your account</div><h1>Profile and settings</h1><p>Manage demo profile details and app preferences.</p></div><span class="demo-tag">Prototype settings</span></div>
         <div class="records-grid"><div class="stack"><div class="card"><div class="card-title"><div><h2>Farmer profile</h2><p>Your demo details</p></div><button class="secondary" data-action="edit-profile">Edit details</button></div><div style="display:flex;align-items:center;gap:13px;margin-bottom:16px"><div class="avatar profile-avatar" style="width:48px;height:48px;font-size:17px">AT</div><div><strong class="profile-name-text" style="font-size:15px">Amit Tidke</strong><div class="small muted">Farmer profile · demo</div></div></div><div class="table-list"><div class="record-row"><div><strong>Phone</strong></div><div class="record-value profile-phone-text">Not added</div></div><div class="record-row"><div><strong>General location</strong></div><div class="record-value profile-location-text">Nagpur region (sample)</div></div><div class="record-row"><div><strong>Main crops</strong></div><div class="record-value profile-crops-text">Not added</div></div><div class="record-row"><div><strong>Preferred language</strong></div><div class="record-value profile-language-text">English</div></div></div><p class="small muted" style="margin:13px 0 0">These are example details for the prototype. No account service is connected.</p></div>
-          <div class="card"><div class="card-title"><div><h2>Preferences</h2><p>Choose how the app looks and the language you prefer.</p></div><span class="tile-icon" style="margin:0">⚙️</span></div><div class="field"><label for="settingsLanguage">App language</label><select id="settingsLanguage"><option value="English">English</option><option value="Hindi">हिन्दी · Hindi</option><option value="Marathi">मराठी · Marathi</option><option value="Tamil">தமிழ் · Tamil</option><option value="Telugu">తెలుగు · Telugu</option><option value="Gujarati">ગુજરાતી · Gujarati</option><option value="Punjabi">ਪੰਜਾਬੀ · Punjabi</option><option value="Bengali">বাংলা · Bengali</option><option value="Kannada">ಕನ್ನಡ · Kannada</option></select><div class="small muted" id="langSavedHint">App screens and AI farm helper switch immediately to your chosen language.</div></div><div class="field" style="margin-top:10px"><label for="voiceSelect">AI Voice (picks best natural voice automatically)</label><select id="voiceSelect"><option value="auto">Auto · Best Natural Voice</option></select></div><div class="record-row" style="align-items:center"><div><strong>Auto-speak AI replies</strong><span>Read answers aloud automatically</span></div><button type="button" class="secondary" id="autoSpeakToggle">🔇 &nbsp;Off</button></div><div class="record-row" style="align-items:center"><div><strong>Theme</strong><span>Switch between light and dark appearance</span></div><button class="secondary" id="themeToggle">🌙 &nbsp;Use dark theme</button></div><div class="warning-note">Profile and farm notes use this browser’s local storage. Browsers do not show a separate storage permission prompt; use “Delete demo account” to clear saved demo data.</div></div></div>
+          <div class="card"><div class="card-title"><div><h2>Preferences</h2><p>Choose how the app looks and the language you prefer.</p></div><span class="tile-icon" style="margin:0">⚙️</span></div><div class="field"><label for="settingsLanguage">App language</label><select id="settingsLanguage"><option value="English">English</option><option value="Hindi">हिन्दी · Hindi</option><option value="Marathi">मराठी · Marathi</option><option value="Tamil">தமிழ் · Tamil</option><option value="Telugu">తెలుగు · Telugu</option><option value="Gujarati">ગુજરાતી · Gujarati</option><option value="Punjabi">ਪੰਜਾਬੀ · Punjabi</option><option value="Bengali">বাংলা · Bengali</option><option value="Kannada">ಕನ್ನಡ · Kannada</option></select><div class="small muted" id="langSavedHint">App screens and AI farm helper switch immediately to your chosen language.</div></div><div class="field" style="margin-top:10px"><label for="voiceSelect">AI Voice (picks best natural voice automatically)</label><select id="voiceSelect"><option value="auto">Auto · Best Natural Voice</option></select></div><div class="record-row" style="align-items:center"><div><strong>Auto-speak AI replies</strong><span>Read answers aloud automatically</span></div><button type="button" class="secondary" id="autoSpeakToggle">🔇 &nbsp;Off</button></div><div class="record-row" style="align-items:center"><div><strong>Theme</strong><span>Switch between light and dark appearance</span></div><button class="secondary" id="themeToggle">🌙 &nbsp;Use dark theme</button></div><div class="record-row" style="align-items:center"><div><strong>Cloud database (Supabase)</strong><span id="sbStatusText">Local mode · paste SUPABASE_URL &amp; SUPABASE_ANON_KEY in index.html</span></div><span class="pill" id="sbStatusPill">Local</span></div><div class="warning-note">Profile and farm notes use this browser’s local storage. Browsers do not show a separate storage permission prompt; use “Delete demo account” to clear saved demo data.</div></div></div>
           <div class="stack"><div class="card"><div class="card-title"><div><h2>Privacy and account</h2><p>Review information and account actions.</p></div></div><div class="topic-list"><button class="topic-chip" data-action="privacy-policy">🔒 &nbsp;Privacy policy</button><button class="topic-chip" data-action="terms">📄 &nbsp;Terms and conditions</button><button class="topic-chip" data-action="delete-account" style="color:#9a4540">🗑 &nbsp;Delete account</button><button class="topic-chip" data-action="logout">↪ &nbsp;Log out</button></div></div><div class="card"><div class="eyebrow">App information</div><div class="record-row" style="margin-top:8px"><div><strong>FarmSaathi</strong><span>Digital agriculture app prototype</span></div><div class="record-value">Version 0.1.0</div></div><p class="small muted" style="margin:12px 0 0">This is a clickable demo. Profile changes and account actions are not connected to a live service.</p></div></div>
         </div>
       </section>
@@ -484,7 +485,7 @@ $('#weatherUseLocation').addEventListener('click',()=>{
   status.textContent='Your browser will ask whether FarmSaathi can use your location.';$('#weatherUseLocation').disabled=true;$('#weatherUseLocation').innerHTML='Requesting…';
   navigator.geolocation.getCurrentPosition(pos=>{loadForecast(pos.coords.latitude,pos.coords.longitude,'Nearby forecast').finally(()=>$('#weatherUseLocation').disabled=false)},err=>{status.classList.add('error');status.textContent=err.code===1?'Location access was denied or blocked. Allow it for this site in browser settings, or search by town or district.':err.code===2?'Your device or browser could not find a location. Turn on device location services and check this site’s permission, or search by town or district.':err.code===3?'Location lookup timed out. Tap Try again or search by town or district.':'Could not get a location. Check device location services, or search by town or district.';$('#weatherUseLocation').disabled=false;$('#weatherUseLocation').innerHTML='📍 &nbsp;Try again'},{enableHighAccuracy:false,timeout:30000,maximumAge:300000});
 });
-$('#soilForm').addEventListener('submit',e=>{e.preventDefault();soilEntries.unshift({field:$('#soilField').value.trim(),ph:$('#soilPh').value||'Not entered',date:$('#soilDate').value||'Date not entered',note:$('#soilNote').value.trim()||'No notes'});saveSaved();renderFarmRecords();e.target.reset();toast('Soil record saved on this device.')});
+$('#soilForm').addEventListener('submit',e=>{e.preventDefault();const se={field:$('#soilField').value.trim(),ph:$('#soilPh').value||'Not entered',date:$('#soilDate').value||'Date not entered',note:$('#soilNote').value.trim()||'No notes'};soilEntries.unshift(se);saveSaved();renderFarmRecords();syncSoilToCloud(se);e.target.reset();toast(sbClient?'Soil record synced to cloud!':'Soil record saved on this device.')});
 $('#irrigationForm').addEventListener('submit',e=>{e.preventDefault();irrigationEntries.unshift({field:$('#irrigField').value.trim(),date:$('#irrigDate').value||'Date not entered',note:$('#irrigNote').value.trim()||'Observation saved'});saveSaved();renderFarmRecords();e.target.reset();toast('Irrigation note saved on this device.')});
 const COMMUNITY_STORAGE_KEY='farmSaathiCommunityDemoV1';
 const seedPosts=[{id:1,name:'Demo farmer · Wardha',initial:'DF',age:'2 hours ago',topic:'Crop health',title:'What details help identify spots on cotton leaves?',body:'I noticed a few leaves with spots this week. I am collecting photos and noting which part of the field they are in before asking an expert.',likes:4,replies:['Demo reply: A clear photo, crop stage, and when the spots first appeared can help an expert. This is an example community reply.']},{id:2,name:'Demo farmer · Nagpur region',initial:'RK',age:'Yesterday',topic:'Irrigation',title:'How are you keeping irrigation notes?',body:'I am trying to record when I check the soil and when I water each plot. What simple method works for you?',likes:7,replies:['Demo reply: I note the date and plot name in my farm diary. Personal experience only.']},{id:3,name:'Demo farmer · Bhandara',initial:'SP',age:'2 days ago',topic:'Soil',title:'Keeping soil test results in one place',body:'Does anyone keep old soil test results to compare from year to year? I want to track them by field.',likes:2,replies:[]}];
@@ -499,8 +500,8 @@ function loadCommunityPosts(){
 }
 let posts=loadCommunityPosts();
 function saveCommunityPosts(){try{localStorage.setItem(COMMUNITY_STORAGE_KEY,JSON.stringify(posts))}catch{toast('Could not save community demo posts in this browser.')}}
-function renderPosts(){const feed=$('#communityFeed');feed.innerHTML=posts.map(p=>`<article class="post-card" data-post-id="${p.id}" data-topic="${esc(p.topic)}"><div class="post-meta"><div class="mini-avatar">${esc(p.initial)}</div><div><strong>${esc(p.name)}</strong><span>${esc(p.age)} · general area only</span></div><span class="pill">${esc(p.topic)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${p.replies.map(r=>`<div class="post-comment">${esc(r)}</div>`).join('')}<div class="post-actions"><button data-like data-count="${p.likes}" data-liked="${p.likedByDemo?'true':'false'}">${p.likedByDemo?'♥':'♡'} Helpful · ${p.likes}</button><button data-reply="${p.id}">↩ Reply</button><button data-report ${p.reported?'disabled':''}>${p.reported?'Reported':'⚑ Report'}</button></div><div id="reply-${p.id}" hidden style="padding-top:10px"><input class="reply-input" placeholder="Write a kind, helpful reply…" style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:11px"><button class="text-link" data-add-reply="${p.id}">Add reply</button></div></article>`).join('')||'<div class="empty-note">No posts yet. Start the discussion.</div>';feed.querySelectorAll('[data-add-reply]').forEach(b=>b.addEventListener('click',()=>{const input=b.parentElement.querySelector('input');if(!input.value.trim())return;const post=posts.find(x=>x.id===Number(b.dataset.addReply));post.replies.push('Your demo reply: '+input.value.trim());saveCommunityPosts();renderPosts();toast('Reply saved on this device.')}))}
-$('#postForm').addEventListener('submit',e=>{e.preventDefault();posts.unshift({id:Date.now(),name:'You · demo account',initial:'AT',age:'Just now',topic:$('#postTopic').value,title:$('#postTitle').value,body:$('#postBody').value||'No extra details added.',likes:0,replies:[],likedByDemo:false,reported:false});saveCommunityPosts();renderPosts();e.target.reset();$('#postModal').classList.remove('open');toast('Your question was saved on this device.');window.scrollTo({top:0,behavior:'smooth'})});renderPosts();
+function renderPosts(){const feed=$('#communityFeed');feed.innerHTML=posts.map(p=>`<article class="post-card" data-post-id="${p.id}" data-topic="${esc(p.topic)}"><div class="post-meta"><div class="mini-avatar">${esc(p.initial)}</div><div><strong>${esc(p.name)}</strong><span>${esc(p.age)} · general area only</span></div><span class="pill">${esc(p.topic)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${p.replies.map(r=>`<div class="post-comment">${esc(r)}</div>`).join('')}<div class="post-actions"><button data-like data-count="${p.likes}" data-liked="${p.likedByDemo?'true':'false'}">${p.likedByDemo?'♥':'♡'} Helpful · ${p.likes}</button><button data-reply="${p.id}">↩ Reply</button><button data-report ${p.reported?'disabled':''}>${p.reported?'Reported':'⚑ Report'}</button></div><div id="reply-${p.id}" hidden style="padding-top:10px"><input class="reply-input" placeholder="Write a kind, helpful reply…" style="width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:11px"><button class="text-link" data-add-reply="${p.id}">Add reply</button></div></article>`).join('')||'<div class="empty-note">No posts yet. Start the discussion.</div>';feed.querySelectorAll('[data-add-reply]').forEach(b=>b.addEventListener('click',()=>{const input=b.parentElement.querySelector('input');if(!input.value.trim())return;const post=posts.find(x=>x.id===Number(b.dataset.addReply));const rtxt=input.value.trim();post.replies.push((profile.name||'You')+': '+rtxt);saveCommunityPosts();renderPosts();syncReplyToCloud(post.id,rtxt);toast(sbClient?'Reply posted live!':'Reply saved on this device.')}))}
+$('#postForm').addEventListener('submit',e=>{e.preventDefault();const np={id:Date.now(),name:(profile.name||'Farmer')+' · '+(profile.location||'Nagpur').replace(/\(.*?\)/g,'').trim(),initial:(profile.name||'FM').trim().slice(0,2).toUpperCase(),age:'Just now',topic:$('#postTopic').value,title:$('#postTitle').value,body:$('#postBody').value||'No extra details added.',likes:0,replies:[],likedByDemo:false,reported:false};posts.unshift(np);saveCommunityPosts();renderPosts();syncNewPostToCloud(np);e.target.reset();$('#postModal').classList.remove('open');toast(sbClient?'Post published to FarmSaathi community!':'Your question was saved on this device.');window.scrollTo({top:0,behavior:'smooth'})});renderPosts();
 $('#searchInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){openChat('I’m looking for information about: '+e.target.value.trim());e.target.value=''}});
 
 function applyProfile(){const initials=profile.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'DF';$$('.profile-name-text').forEach(x=>x.textContent=profile.name||'Demo farmer');$$('.profile-location-text').forEach(x=>x.textContent=profile.location||'Not added');$$('.profile-phone-text').forEach(x=>x.textContent=profile.phone||'Not added');$$('.profile-crops-text').forEach(x=>x.textContent=profile.crops||'Not added');$$('.profile-language-text').forEach(x=>x.textContent=profile.language);$$('.profile-avatar,.profile-initials').forEach(x=>x.textContent=initials);$('#profileNameInput').value=profile.name;$('#profilePhoneInput').value=profile.phone;$('#profileLocationInput').value=profile.location;$('#profileCropsInput').value=profile.crops;$('#settingsLanguage').value=profile.language;$('#languageButton').textContent=(FS_I18N[profile.language]?.code||'EN')+' ▾';const first=profile.name.trim().split(/\s+/)[0]||'there';const greet=document.querySelector('#page-home h1');if(greet)greet.textContent=(FS_I18N[profile.language]?.greet||'Good morning')+', '+first;applyLanguage(profile.language);}
@@ -814,7 +815,7 @@ function renderExpenseDiary(){
 }
 $('#expenseForm')?.addEventListener('submit',e=>{
   e.preventDefault();
-  fsExpenses.unshift({type:$('#expType').value,item:$('#expCategory').value.trim(),amount:Number($('#expAmount').value)||0,date:$('#expDate').value||new Date().toISOString().slice(0,10)});
+  const exItem={type:$('#expType').value,item:$('#expCategory').value.trim(),amount:Number($('#expAmount').value)||0,date:$('#expDate').value||new Date().toISOString().slice(0,10)};fsExpenses.unshift(exItem);syncExpenseToCloud(exItem);
   try{localStorage.setItem(FS_EXP_KEY,JSON.stringify(fsExpenses))}catch{}
   renderExpenseDiary();e.target.reset();toast('Saved to profit diary.');
 });
@@ -830,6 +831,91 @@ updateFertilizerCalc();
 renderCropCalendar();
 renderExpenseDiary();
 
+
+// === SUPABASE CLOUD CONNECTION (PASTE YOUR PROJECT URL & ANON KEY BELOW) ===
+const SUPABASE_URL='https://femnnuqhcocasduaixcj.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_lfN7cACnTclTzkSC3KzkvQ_78-0qxzD';
+let sbClient=null;
+function initSupabase(){
+  if(!SUPABASE_URL||!SUPABASE_ANON_KEY||!window.supabase)return;
+  try{
+    sbClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    if($('#sbStatusText'))$('#sbStatusText').textContent='Connected — community posts & records sync live';
+    if($('#sbStatusPill')){$('#sbStatusPill').textContent='● Cloud Live';$('#sbStatusPill').style.background='var(--green-pale)';$('#sbStatusPill').style.color='var(--green-dark)'}
+    loadCloudCommunity();
+  }catch(e){console.warn('Supabase init failed:',e)}
+}
+async function loadCloudCommunity(){
+  if(!sbClient)return;
+  try{
+    const {data:cPosts,error}=await sbClient.from('community_posts').select('*, community_replies(*)').order('created_at',{ascending:false}).limit(40);
+    if(error||!Array.isArray(cPosts))return;
+    if(cPosts.length){
+      posts=cPosts.map(p=>({
+        id:p.id,
+        name:(p.author_name||'Farmer')+(p.district?' · '+p.district:''),
+        initial:(p.author_name||'FM').trim().slice(0,2).toUpperCase(),
+        age:new Date(p.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short'}),
+        topic:p.topic||'Crop health',
+        title:p.title,
+        body:p.body,
+        likes:p.likes||0,
+        likedByDemo:false,
+        reported:false,
+        replies:(p.community_replies||[]).map(r=>(r.author_name||'Farmer')+': '+r.body)
+      }));
+      renderPosts();
+    }
+  }catch(e){console.warn('Cloud community fetch failed:',e)}
+}
+async function syncNewPostToCloud(postObj){
+  if(!sbClient)return;
+  try{
+    const {data}=await sbClient.from('community_posts').insert([{
+      author_name:profile.name||'Farmer',
+      district:(profile.location||'Nagpur').replace(/\(.*?\)/g,'').trim(),
+      topic:postObj.topic,
+      title:postObj.title,
+      body:postObj.body,
+      likes:0
+    }]).select().single();
+    if(data&&data.id){postObj.id=data.id;loadCloudCommunity()}
+  }catch(e){console.warn('Cloud post sync failed:',e)}
+}
+async function syncReplyToCloud(postId,replyText){
+  if(!sbClient)return;
+  try{
+    await sbClient.from('community_replies').insert([{
+      post_id:postId,
+      author_name:profile.name||'Farmer',
+      body:replyText
+    }]);
+  }catch(e){console.warn('Cloud reply sync failed:',e)}
+}
+async function syncSoilToCloud(entry){
+  if(!sbClient)return;
+  try{
+    await sbClient.from('soil_records').insert([{
+      field_name:entry.field,
+      ph:isNaN(parseFloat(entry.ph))?null:parseFloat(entry.ph),
+      test_date:entry.date&&/^\d{4}-\d{2}-\d{2}$/.test(entry.date)?entry.date:null,
+      note:entry.note
+    }]);
+  }catch(e){console.warn('Cloud soil sync failed:',e)}
+}
+async function syncExpenseToCloud(entry){
+  if(!sbClient)return;
+  try{
+    await sbClient.from('farm_expenses').insert([{
+      entry_type:entry.type,
+      item:entry.item,
+      amount:entry.amount,
+      entry_date:entry.date&&/^\d{4}-\d{2}-\d{2}$/.test(entry.date)?entry.date:null
+    }]);
+  }catch(e){console.warn('Cloud expense sync failed:',e)}
+}
+
+initSupabase();
 applyProfile();
 renderFarmRecords();
 if(!document.body.classList.contains('logged-out'))showFirstUseNotificationPrompt();
